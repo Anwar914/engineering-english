@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-theme="dark">
+<html lang="en" data-lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exam prep: Tools, PPE, Cradle to Cradle and the Job Market</title>
 <link href="assets/fonts.css" rel="stylesheet">
+<link href="assets/fonts-muhandis.css" rel="stylesheet">
 <link href="assets/style.css" rel="stylesheet">
+<link href="assets/muhandis.css" rel="stylesheet">
 <script src="assets/ar.js"></script>
 <style>
 /* ===== exam page additions (same tokens as the main page) ===== */
@@ -171,6 +173,7 @@
 
 <header class="topbar">
   <div class="wrap">
+    <a class="mp-home" href="https://anwar914.github.io/Doshka/" lang="ar" title="مهندس+: كل المنصات · all platforms">مهندس<b>+</b></a>
     <a class="brand" href="index.html">
       <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--simple)" stroke-width="1.5"/><path d="M13 1.5a11.5 11.5 0 0 1 0 23" fill="none" stroke="var(--cont)" stroke-width="1.5"/><circle cx="13" cy="13" r="3" fill="var(--text)"/></svg>
       <span class="txt">Engineering English</span>
@@ -580,7 +583,7 @@ function setSound(on) { state.sound = on; $("#soundBtn").innerHTML = on ? ICON.o
 $("#lang-en").onclick = () => setLang("en"); $("#lang-de").onclick = () => setLang("de"); $("#lang-ar").onclick = () => setLang("ar");
 $("#themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
 $("#soundBtn").onclick = () => setSound(!state.sound);
-setLang(prefs.lang || "en"); setTheme(prefs.theme || "dark"); setSound(state.sound);
+setLang(prefs.lang || "en"); setTheme(prefs.theme || "light"); setSound(state.sound);
 
 let actx;
 function tone(f, s, d, type = "sine", v = .08) { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, actx.currentTime + s); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + s + d); o.connect(g).connect(actx.destination); o.start(actx.currentTime + s); o.stop(actx.currentTime + s + d + .02); }

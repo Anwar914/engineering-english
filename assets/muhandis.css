@@ -1,0 +1,77 @@
+/* =========================================================
+   مهندس+ family theme (loaded after style.css)
+   Same tokens as the hub at https://anwar914.github.io/Doshka/ :
+   drafting-film paper, blueprint ink, one amber highlighter.
+   Present Simple = blueprint blue, Present Continuous = amber.
+   Light (paper) is the default; dark turns the ink sheet into the page.
+   ========================================================= */
+:root{
+  --paper:#EEF1F0; --ink:#0E1A2B; --amber:#E2A13B;
+  --paper-rgb:238 241 240; --ink-rgb:14 26 43; --amber-rgb:226 161 59;
+  --font-display:"Reem Kufi","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --serif:var(--font-body);      /* reading text (sentences, exercises) stays in the body face */
+  --sans:var(--font-body);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r-lg:22px; --r-md:14px; --r-sm:12px;
+  --shadow:0 2px 4px rgb(var(--ink-rgb) / .03), 0 12px 32px rgb(var(--ink-rgb) / .08);
+}
+/* light (paper): the hub's look */
+:root, [data-theme="light"]{
+  --bg:var(--paper); --surface:#FFFFFF; --surface-2:#F5F7F6;
+  --rule:rgb(var(--ink-rgb) / .10); --rule-2:rgb(var(--ink-rgb) / .18);
+  --text:var(--ink); --muted:#535E6C; --faint:#8A939E;
+  --simple:#2D5F93; --simple-ink:#234D78; --simple-wash:rgba(45,95,147,.09);
+  --cont:#E2A13B;   --cont-ink:#8A5A10;   --cont-wash:rgba(226,161,59,.16);
+  --ok:#2F7D50; --ok-wash:rgba(47,125,80,.09);
+  --bad:#B4423F; --bad-wash:rgba(180,66,63,.08);
+  color-scheme:light;
+}
+/* dark (ink) */
+[data-theme="dark"]{
+  --bg:var(--ink); --surface:#132238; --surface-2:#18293F;
+  --rule:rgb(var(--paper-rgb) / .12); --rule-2:rgb(var(--paper-rgb) / .20);
+  --text:var(--paper); --muted:rgb(var(--paper-rgb) / .68); --faint:rgb(var(--paper-rgb) / .42);
+  --simple:#8DB3E2; --simple-ink:#A9C6EA; --simple-wash:rgba(141,179,226,.12);
+  --cont:#E2A13B;   --cont-ink:#F0BB6A;   --cont-wash:rgba(226,161,59,.16);
+  --ok:#8CC5A0; --ok-wash:rgba(140,197,160,.13);
+  --bad:#E59A9A; --bad-wash:rgba(229,154,154,.12);
+  color-scheme:dark;
+}
+
+/* type: Reem Kufi for headings, IBM Plex Sans Arabic for text (Latin and Arabic) */
+body{font-family:var(--font-body)}
+h1,h2,.brand,.secnum,.formcol h3,.conj h3,.usehead,.sorter h3,.panel h3.serif,.act-head h3,.face .verb,.step .num,.avatar,
+.facts b,.cycfacts h3,.card3d .face .big,.model h4,.tabs button .n{font-family:var(--font-display); font-weight:600; letter-spacing:-.005em}
+.hero h1{line-height:1.08}
+.hero h1 .t-c{font-style:normal; text-decoration:underline; text-decoration-color:rgb(var(--amber-rgb) / .55); text-decoration-thickness:.08em; text-underline-offset:.12em}
+.ar,.nar{font-family:var(--font-body)}
+.ar bdi,.ar [dir="ltr"]{font-family:var(--font-body)}
+
+/* cards and panels: the hub's soft paper cards */
+[data-theme="light"] .panel{border-color:transparent; box-shadow:var(--shadow)}
+.btn{border-radius:999px}
+.btn.primary{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.btn.primary:hover{background:#1B2B42}
+[data-theme="dark"] .btn.primary{background:var(--amber); color:var(--ink); border-color:var(--amber)}
+[data-theme="dark"] .btn.primary:hover{background:#ECB458}
+.langsw button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+[data-theme="dark"] .langsw button[aria-pressed="true"]{background:var(--amber); color:var(--ink)}
+.progress .fill{background:linear-gradient(90deg,var(--simple),var(--amber))}
+:focus-visible{outline-color:var(--amber)}
+
+/* top bar: the مهندس+ mark links back to the hub */
+.topbar{background:rgb(var(--paper-rgb) / .82)}
+[data-theme="dark"] .topbar{background:rgb(var(--ink-rgb) / .82)}
+.mp-home{display:inline-flex; align-items:center; gap:2px; min-height:44px; padding-right:14px; margin-right:2px;
+  border-right:1px solid var(--rule); text-decoration:none; font-family:var(--font-display); font-weight:700; font-size:19px;
+  color:var(--text); white-space:nowrap; direction:rtl}
+.mp-home b{display:inline-grid; place-items:center; width:.95em; height:.95em; margin-inline-start:4px; border-radius:6px;
+  background:var(--amber); color:var(--ink); font-family:var(--font-body); font-size:.8em; line-height:1}
+.mp-home:hover{color:var(--cont-ink)}
+.brand .mark{display:none}
+@media (max-width:640px){ .mp-home{font-size:17px; padding-right:10px} }
+
+/* exam page: topic card titles keep one size whether or not they hold language spans */
+.topic-card .tx b{font-family:var(--font-display); font-weight:600}
+.topic-card .tx b span{font:inherit; color:inherit; display:inline}

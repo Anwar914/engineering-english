@@ -13,4 +13,5 @@ Open `index.html` in a browser. No installation or internet connection is needed
 ## Credits
 
 The photos come from Wikimedia Commons under free licences. The author and licence of each photo are listed in the footer of each page.
-The fonts are Newsreader, Hanken Grotesk and IBM Plex Mono, all under the SIL Open Font License.
+The pages use the مهندس+ family look (paper, ink and one amber accent, see https://anwar914.github.io/Doshka/), in `assets/muhandis.css`.
+The fonts are Reem Kufi, IBM Plex Sans Arabic and IBM Plex Mono, all under the SIL Open Font License and stored in `assets/fonts/` so the pages work offline.
