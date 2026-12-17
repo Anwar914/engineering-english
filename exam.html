@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam prep: Tools, PPE, Cradle to Cradle and the Job Market</title>
+<link href="assets/fonts.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet">
+<script src="assets/ar.js"></script>
+<style>
+/* ===== exam page additions (same tokens as the main page) ===== */
+.examhero .hero-top{align-items:start}
+.facts{display:grid; grid-template-columns:repeat(3,auto); gap:28px; margin-top:28px; justify-content:start}
+.facts div{font-size:14px; color:var(--muted)}
+.facts b{display:block; font-family:var(--serif); font-weight:500; font-size:30px; color:var(--text); line-height:1.1}
+.topics{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:40px}
+.topic-card{display:flex; flex-direction:column; text-decoration:none; background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-lg); overflow:hidden; transition:border-color .25s}
+.topic-card:hover{border-color:var(--rule-2)}
+.topic-card .ph{aspect-ratio:16/10; overflow:hidden; background:var(--surface-2)}
+.topic-card .ph img{width:100%; height:100%; object-fit:cover}
+.topic-card .tx{padding:14px 16px 16px}
+.topic-card .tx b{display:block; font-family:var(--serif); font-weight:500; font-size:19px; line-height:1.25; margin-bottom:4px}
+.topic-card .tx span{font-size:14px; color:var(--muted)}
+.why-exam{margin-top:10px; font-size:14px; color:var(--muted); border-left:2px solid var(--cont); padding-left:12px}
+
+.toolbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px}
+.seg{display:inline-flex; border:1px solid var(--rule-2); border-radius:12px; padding:3px; gap:3px}
+.seg button{border:0; background:transparent; padding:7px 14px; border-radius:9px; font-weight:600; font-size:14.5px; color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--text); color:var(--bg)}
+.toolbar .hint{font-size:14px; color:var(--muted)}
+
+.kitgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:14px}
+.kit{border:1px solid var(--rule); border-radius:var(--r-md); background:var(--surface); overflow:hidden; text-align:left; padding:0; display:flex; flex-direction:column; transition:border-color .2s}
+.kit:hover{border-color:var(--rule-2)}
+.kit .ph{aspect-ratio:1/1; background:#fff; overflow:hidden}
+.kit .ph img{width:100%; height:100%; object-fit:cover}
+.kit .ph.fit{background:#ecebe7} .kit .ph.fit img{object-fit:contain; padding:6px}
+.kit .tx{padding:10px 12px 12px; min-height:70px}
+.kit .en-n{font-family:var(--serif); font-size:18.5px; line-height:1.2; display:block}
+.kit .de-n{font-size:13.5px; color:var(--muted); display:block; margin-top:2px}
+.kit .def{font-size:13.5px; color:var(--muted); line-height:1.4; margin-top:6px; display:none}
+.kit .num{font-size:12px; color:var(--faint)}
+.kit .hidden-n{color:var(--faint); font-size:14px}
+.kit.open .def{display:block}
+.testmode .kit:not(.open) .names{display:none}
+.kit:not(.testmode-x) .hidden-n{display:none}
+.testmode .kit:not(.open) .hidden-n{display:block}
+.kit .tag{margin-top:6px}
+
+.quizbox{display:grid; grid-template-columns:280px 1fr; gap:26px; align-items:center}
+.quizbox .ph{aspect-ratio:1/1; border-radius:var(--r-md); overflow:hidden; background:#fff}
+.quizbox .ph img{width:100%; height:100%; object-fit:contain; background:#ecebe7}
+.quizbox .q{font-family:var(--serif); font-size:22px; line-height:1.35; margin-bottom:14px}
+.opts{display:flex; flex-wrap:wrap; gap:8px}
+.opts .pill{font-size:16px; padding:5px 16px}
+.qmeta{display:flex; gap:14px; align-items:center; margin-top:16px; flex-wrap:wrap}
+.qmeta .score{margin:0}
+
+.clues{display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; counter-reset:c}
+.clue{display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start; padding:10px 0; border-top:1px solid var(--rule)}
+.clue .n{font-family:var(--serif); font-size:18px; color:var(--faint)}
+.clue p{margin:0 0 6px; font-size:15.5px; line-height:1.45}
+.clue input{font:inherit; font-size:15.5px; color:var(--text); background:transparent; border:0; border-bottom:1.5px solid var(--rule-2); padding:2px 4px; width:min(240px,100%)}
+.clue input:focus{outline:none; border-color:var(--accent)}
+.clue input.ok{border-color:var(--ok); color:var(--ok); font-weight:600}
+.clue input.no{border-color:var(--bad); background:var(--bad-wash)}
+.clue input.shown{border-bottom-style:dashed; border-color:var(--ok); color:var(--muted)}
+.clue .len{font-size:12.5px; color:var(--faint); margin-left:6px}
+
+.ppegrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px}
+.ppe{display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-md); padding:10px}
+.ppe .ph{width:96px; height:96px; border-radius:10px; overflow:hidden; background:#fff}
+.ppe .ph img{width:100%; height:100%; object-fit:cover}
+.ppe b{font-family:var(--serif); font-weight:500; font-size:18px; display:block; line-height:1.2}
+.ppe .de-n{font-size:13.5px; color:var(--muted)}
+.ppe .prot{font-size:13.5px; margin-top:4px; line-height:1.4}
+.ppe .prot i{font-style:normal; color:var(--cont-ink)}
+
+/* cycle switch */
+.cswitch{position:relative; display:grid; grid-template-columns:1fr 1fr; width:min(560px,100%); border-radius:16px; padding:5px; background:var(--surface); border:1px solid var(--rule-2); margin-bottom:20px}
+.cswitch .knob{position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:12px; background:var(--simple-wash); border:1px solid color-mix(in srgb,var(--simple) 55%,transparent); transition:transform .5s var(--ease), background .5s, border-color .5s}
+.cyc.circ .cswitch .knob{transform:translateX(100%); background:var(--ok-wash); border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.cswitch button{position:relative; z-index:1; border:0; background:transparent; padding:11px 16px; text-align:left; border-radius:12px; color:var(--muted)}
+.cswitch button b{display:block; font-size:16.5px}
+.cswitch button span{font-size:13.5px}
+.cyc:not(.circ) .cswitch .b-lin{color:var(--simple-ink)}
+.cyc.circ .cswitch .b-circ{color:var(--ok)}
+.cycpanel{display:grid; grid-template-columns:1.3fr 1fr; gap:26px; align-items:center}
+.cycfig{background:var(--surface-2); border-radius:var(--r-lg); padding:14px}
+.cycfig svg{width:100%; height:auto; display:block}
+.cycfig text{font-family:var(--sans); fill:var(--text)}
+.cycfig .lin,.cycfig .circg{transition:opacity .5s var(--ease)}
+.cyc.circ .cycfig .lin{opacity:0} .cyc:not(.circ) .cycfig .circg{opacity:0}
+.cyc .only-lin{display:block} .cyc .only-circ{display:none}
+.cyc.circ .only-lin{display:none} .cyc.circ .only-circ{display:block}
+.flowline{stroke-dasharray:7 7; animation:flowc 1.4s linear infinite}
+@keyframes flowc{to{stroke-dashoffset:-28}}
+.cyc:not(.circ) .circg .flowline{animation-play-state:paused}
+.cycfacts h3{font-family:var(--serif); font-weight:500; font-size:26px}
+.cycfacts ul{padding-left:18px; margin:8px 0 0} .cycfacts li{margin:6px 0}
+
+.terms{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; margin-top:6px}
+.term{background:var(--surface-2); border-radius:var(--r-sm); padding:10px 14px}
+.term b{font-weight:600} .term .de-n{color:var(--muted); font-size:14px} .term p{margin:4px 0 0; font-size:14.5px; color:var(--muted); line-height:1.45}
+
+/* deck */
+.deckwrap{display:grid; grid-template-columns:1fr 300px; gap:26px; align-items:start}
+.filters{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px}
+.filters button{border:1px solid var(--rule-2); background:transparent; border-radius:999px; padding:5px 13px; font-size:14px; color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--text); color:var(--bg); border-color:var(--text)}
+.card3d{perspective:1400px; height:300px; cursor:pointer; border:0; background:none; padding:0; width:100%; text-align:left}
+.card3d .inner{position:relative; width:100%; height:100%; transition:transform .7s var(--ease); transform-style:preserve-3d}
+.card3d.flipped .inner{transform:rotateY(180deg)}
+.card3d .face{padding:28px}
+.card3d .face .src{font-size:13px; color:var(--faint)}
+.card3d .face .big{font-family:var(--serif); font-size:clamp(30px,4vw,44px); line-height:1.1; margin:auto 0 6px}
+.card3d .face .sub{color:var(--muted); font-size:15.5px}
+.card3d .face.back .big{font-size:clamp(24px,3vw,32px)}
+.card3d .face.back .def{font-size:16.5px; line-height:1.5; color:var(--text); margin-top:10px}
+.deckctl{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px}
+.deckctl .count{margin-left:auto; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums}
+.btn.ok{border-color:color-mix(in srgb,var(--ok) 60%,transparent); color:var(--ok)}
+.btn.again{border-color:color-mix(in srgb,var(--bad) 60%,transparent); color:var(--bad)}
+.deckside .panel{padding:20px}
+.deckside h4{font-size:15px; margin-bottom:10px}
+.meter{height:6px; background:var(--rule); border-radius:6px; overflow:hidden; margin:8px 0 4px}
+.meter div{height:100%; background:var(--ok); width:0; transition:width .5s var(--ease)}
+.vlist{max-height:330px; overflow:auto; font-size:14px; margin-top:8px}
+.vlist div{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--rule)}
+.vlist div span:last-child{color:var(--muted); text-align:right}
+.vlist div.known span:first-child::before{content:"✓ "; color:var(--ok)}
+
+.typegap input{font:inherit; font-size:16px; color:var(--text); background:transparent; border:0; border-bottom:1.5px solid var(--rule-2); padding:0 4px 1px; width:15ch}
+.typegap input:focus{outline:none; border-color:var(--accent); background:var(--accent-wash)}
+.typegap input.ok{border-color:var(--ok); color:var(--ok); font-weight:600}
+.typegap input.no{border-color:var(--bad); background:var(--bad-wash)}
+.typegap input.shown{border-bottom-style:dashed; border-color:var(--ok); color:var(--muted)}
+.typelist{display:grid; gap:4px}
+.typelist .row{display:grid; grid-template-columns:30px 1fr; gap:8px; padding:9px 0; border-top:1px solid var(--rule); font-size:16.5px; line-height:1.9}
+.typelist .row .n{font-family:var(--serif); color:var(--faint)}
+.pattern{font-family:var(--mono); font-size:13.5px; color:var(--muted); letter-spacing:.06em; margin-left:6px}
+
+/* writing */
+.phrases{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.phrases .grp{background:var(--surface-2); border-radius:var(--r-md); padding:14px 16px}
+.phrases h4{font-size:14.5px; margin-bottom:6px}
+.phrases ul{list-style:none; padding:0; margin:0; font-family:var(--serif); font-size:16.5px; line-height:1.6}
+.wbank{display:flex; flex-wrap:wrap; gap:6px}
+.wbank span{background:var(--surface-2); border-radius:999px; padding:4px 12px; font-size:14.5px}
+.wbank span i{font-style:normal; color:var(--muted); font-size:13px; margin-left:6px}
+.writing textarea{width:100%; min-height:300px; resize:vertical; font-family:var(--serif); font-size:18.5px; line-height:1.65; color:var(--text); background:var(--surface-2); border:1px solid var(--rule-2); border-radius:var(--r-md); padding:18px 20px}
+.writing textarea:focus{outline:none; border-color:var(--text)}
+.wstats{display:flex; gap:22px; flex-wrap:wrap; font-size:14.5px; color:var(--muted); margin-top:10px; font-variant-numeric:tabular-nums}
+.wstats b{color:var(--text); font-weight:600}
+.model{font-family:var(--serif); font-size:18.5px; line-height:1.7; max-width:72ch}
+.model p{margin:0 0 14px}
+.model .lk{color:var(--cont-ink); font-weight:600}
+.model h4{font-family:var(--serif); font-size:22px; font-weight:500}
+
+.sortrow{display:grid; gap:8px}
+.stmt{display:flex; gap:10px; align-items:center; justify-content:space-between; padding:10px 14px; border:1px solid var(--rule); border-radius:var(--r-sm); background:var(--surface); flex-wrap:wrap}
+.stmt span{font-family:var(--serif); font-size:17px; flex:1 1 320px}
+.stmt .opts .pill{font-size:14px; padding:2px 12px}
+
+@media (max-width:1080px){ .topics{grid-template-columns:repeat(2,1fr)} .phrases{grid-template-columns:1fr 1fr} }
+@media (max-width:900px){ .cycpanel,.deckwrap,.quizbox{grid-template-columns:1fr} .quizbox .ph{max-width:280px} .clues{grid-template-columns:1fr} }
+@media (max-width:600px){ .topics,.phrases{grid-template-columns:1fr} .facts{grid-template-columns:1fr 1fr; gap:18px} .kitgrid{grid-template-columns:repeat(2,1fr)} .ppe{grid-template-columns:76px 1fr} .ppe .ph{width:76px; height:76px} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--simple)" stroke-width="1.5"/><path d="M13 1.5a11.5 11.5 0 0 1 0 23" fill="none" stroke="var(--cont)" stroke-width="1.5"/><circle cx="13" cy="13" r="3" fill="var(--text)"/></svg>
+      <span class="txt">Engineering English</span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="index.html"><span class="en">Tenses</span><span class="de">Zeitformen</span></a>
+      <a href="#tools"><span class="en">Tools</span><span class="de">Werkzeuge</span></a>
+      <a href="#ppe">PPE</a>
+      <a href="#c2c">Cradle to Cradle</a>
+      <a href="#vocab"><span class="en">Vocabulary</span><span class="de">Vokabeln</span></a>
+      <a href="#writing"><span class="en">Writing</span><span class="de">Schreiben</span></a>
+    </nav>
+    <div class="hud">
+      <div class="xp" id="xpBox"><span id="xp">0</span><small><span class="en">points</span><span class="de">Punkte</span></small></div>
+      <button class="iconbtn" id="soundBtn" aria-label="Sound on or off"></button>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme"></button>
+      <div class="langsw" role="group" aria-label="Explanation language">
+        <button id="lang-en" aria-pressed="true">EN</button>
+        <button id="lang-de" aria-pressed="false">DE</button>
+        <button id="lang-ar" aria-pressed="false" lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero examhero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="course"><span class="en">Exam preparation · English for Mechanical Engineers</span><span class="de">Prüfungsvorbereitung · English for Mechanical Engineers</span></div>
+        <h1><span class="en">Tools, safety, Cradle to Cradle and the job market</span><span class="de">Werkzeuge, Sicherheit, Cradle to Cradle und Arbeitsmarkt</span></h1>
+      </div>
+      <div>
+        <p class="lead">
+          <span class="en">Past exam tasks asked for technical vocabulary from the course texts, every tool and piece of protective equipment, the idea of cradle to grave versus cradle to cradle, and a short text about the difficulties engineers face on the job market. This page trains exactly those four things.</span>
+          <span class="de">In früheren Prüfungen wurden Fachvokabeln aus den Kurstexten abgefragt, alle Werkzeuge und Schutzausrüstungen, der Unterschied zwischen Cradle to Grave und Cradle to Cradle und ein kurzer Text über die Schwierigkeiten von Ingenieuren auf dem Arbeitsmarkt. Diese Seite trainiert genau diese vier Dinge.</span>
+        </p>
+        <div class="facts">
+          <div><b id="daysLeft">–</b><span class="en">days to the written exam</span><span class="de">Tage bis zur Klausur</span></div>
+          <div><b>30 Jan</b><span class="en">2027, Kesslerplatz</span><span class="de">2027, Kesslerplatz</span></div>
+          <div><b>60</b><span class="en">points (written part)</span><span class="de">Punkte (schriftlicher Teil)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topics">
+      <a class="topic-card" href="#tools"><div class="ph"><img src="assets/img/kit/grinder.jpg" alt=""></div><div class="tx"><b><span class="en">Tools</span><span class="de">Werkzeuge</span></b><span class="en">24 tools from the matching task and crossword</span><span class="de">24 Werkzeuge aus Zuordnungsübung und Kreuzworträtsel</span></div></a>
+      <a class="topic-card" href="#ppe"><div class="ph"><img src="assets/img/kit/hardhat.jpg" alt=""></div><div class="tx"><b><span class="en">Protective equipment</span><span class="de">Schutzausrüstung</span></b><span class="en">11 items and the hazards they stop</span><span class="de">11 Teile und die Gefahren, vor denen sie schützen</span></div></a>
+      <a class="topic-card" href="#c2c"><div class="ph"><img src="assets/img/rain.jpg" alt=""></div><div class="tx"><b>Cradle to Cradle</b><span class="en">Linear versus circular product life</span><span class="de">Linearer gegenüber kreisförmigem Produktleben</span></div></a>
+      <a class="topic-card" href="#writing"><div class="ph"><img src="assets/img/bench.jpg" alt=""></div><div class="tx"><b><span class="en">Job market essay</span><span class="de">Arbeitsmarkt-Aufsatz</span></b><span class="en">Structure, phrases and a model answer</span><span class="de">Aufbau, Formulierungen und Musterlösung</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1 TOOLS ================= -->
+<section id="tools">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">1</div>
+      <div>
+        <h2><span class="en">Hand and power tools</span><span class="de">Hand- und Elektrowerkzeuge</span></h2>
+        <p><span class="en">All 20 tools from the course matching task, plus four more from the crossword. The definitions are the ones from the course key.</span><span class="de">Alle 20 Werkzeuge aus der Zuordnungsübung des Kurses und vier weitere aus dem Kreuzworträtsel. Die Definitionen stammen aus dem Lösungsblatt des Kurses.</span></p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Card mode">
+        <button id="kitTest" aria-pressed="true"><span class="en">Test me</span><span class="de">Abfragen</span></button>
+        <button id="kitLearn" aria-pressed="false"><span class="en">Show names</span><span class="de">Namen zeigen</span></button>
+      </div>
+      <span class="hint"><span class="en">Say the English name aloud, then tap the photo to check.</span><span class="de">Sag den englischen Namen laut und tippe dann auf das Foto, um zu prüfen.</span></span>
+    </div>
+    <div class="kitgrid testmode" id="toolGrid"></div>
+
+    <div class="panel activity" style="margin-top:30px">
+      <div class="act-head"><div><div class="step-l"><span class="en">Quiz</span><span class="de">Quiz</span></div><h3><span class="en">Which tool is this?</span><span class="de">Welches Werkzeug ist das?</span></h3></div><div class="meta" id="tqMeta"></div></div>
+      <div class="act-body">
+        <div class="quizbox">
+          <div class="ph"><img id="tqImg" alt=""></div>
+          <div>
+            <div class="q" id="tqDef"></div>
+            <div class="opts" id="tqOpts"></div>
+            <div class="fb" id="tqFb"></div>
+            <div class="qmeta"><button class="btn primary" id="tqNext"><span class="en">Next tool</span><span class="de">Nächstes Werkzeug</span></button><span class="score" id="tqScore"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l"><span class="en">From the course crossword</span><span class="de">Aus dem Kurs-Kreuzworträtsel</span></div><h3><span class="en">Tools and PPE: write the word for each clue</span><span class="de">Tools and PPE: Schreib das Wort zu jedem Hinweis</span></h3></div><div class="meta" id="cwMeta">20</div></div>
+      <div class="act-body">
+        <p class="muted small" style="margin-top:0"><span class="en">These are the 20 clues of the course crossword. Two-word answers are written with a space (the crossword used a slash). The number shows the letters.</span><span class="de">Das sind die 20 Hinweise des Kurs-Kreuzworträtsels. Antworten aus zwei Wörtern schreibst du mit Leerzeichen (im Rätsel mit Schrägstrich). Die Zahl zeigt die Buchstaben.</span></p>
+        <div class="clues" id="clues"></div>
+        <div class="rbar"><button class="btn primary" id="cwCheck"><span class="en">Check answers</span><span class="de">Antworten prüfen</span></button><button class="btn" id="cwShow"><span class="en">Show the remaining answers</span><span class="de">Restliche Lösungen zeigen</span></button><span class="score" id="cwScore"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 PPE ================= -->
+<section id="ppe">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">2</div>
+      <div>
+        <h2><span class="en">Personal protective equipment (PPE)</span><span class="de">Persönliche Schutzausrüstung (PSA)</span></h2>
+        <p><span class="en">PPE is clothing and equipment that protects you from workplace hazards. It is used together with engineering, administrative and procedural controls. In any laboratory you must wear it.</span><span class="de">PSA ist Kleidung und Ausrüstung, die dich vor Gefährdungen am Arbeitsplatz schützt. Sie wird zusammen mit technischen, organisatorischen und verfahrensbezogenen Maßnahmen eingesetzt. In jedem Labor musst du sie tragen.</span></p>
+      </div>
+    </header>
+    <div class="ppegrid" id="ppeGrid"></div>
+
+    <div class="panel pad" style="margin-top:22px">
+      <h3 class="serif"><span class="en">Hazard words you need</span><span class="de">Gefahren-Wörter, die du brauchst</span></h3>
+      <div class="terms" id="hazards"></div>
+    </div>
+
+    <div class="panel activity" style="margin-top:22px">
+      <div class="act-head"><div><div class="step-l"><span class="en">Situations</span><span class="de">Situationen</span></div><h3><span class="en">Which PPE do you need?</span><span class="de">Welche Schutzausrüstung brauchst du?</span></h3></div><div class="meta" id="m-pq"></div></div>
+      <div class="act-body"><div class="qcards" id="ppeQuiz"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 C2C ================= -->
+<section id="c2c">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">3</div>
+      <div>
+        <h2>Cradle to Grave <span class="muted">vs.</span> Cradle to Cradle</h2>
+        <p><span class="en">Two ways of thinking about a product's life. It links directly to the course text "A Sustainable Future", which contrasts the linear model with the circular economy.</span><span class="de">Zwei Arten, über das Leben eines Produkts nachzudenken. Das Thema hängt direkt mit dem Kurstext „A Sustainable Future“ zusammen, der das lineare Modell der Kreislaufwirtschaft gegenüberstellt.</span></p>
+      </div>
+    </header>
+
+    <div class="cyc" id="cyc">
+      <div class="cswitch" role="group" aria-label="Life cycle model">
+        <div class="knob"></div>
+        <button class="b-lin" id="cLin" aria-pressed="true"><b>Cradle to Grave</b><span><span class="en">linear: take, make, use, dispose</span><span class="de">linear: nehmen, herstellen, nutzen, wegwerfen</span></span></button>
+        <button class="b-circ" id="cCirc" aria-pressed="false"><b>Cradle to Cradle</b><span><span class="en">circular: waste becomes a resource</span><span class="de">zirkulär: Abfall wird zum Rohstoff</span></span></button>
+      </div>
+      <div class="cycpanel">
+        <div class="cycfig">
+          <svg viewBox="0 0 720 330" role="img" aria-label="Life cycle diagram">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+              <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ok)"/></marker>
+            </defs>
+            <!-- linear -->
+            <g class="lin">
+              <g font-size="14" text-anchor="middle">
+                <rect x="8" y="128" width="124" height="74" rx="12" fill="var(--surface)" stroke="var(--rule-2)"/><text x="70" y="160">Raw material</text><text x="70" y="180">extraction</text>
+                <rect x="152" y="128" width="124" height="74" rx="12" fill="var(--surface)" stroke="var(--rule-2)"/><text x="214" y="170">Manufacturing</text>
+                <rect x="296" y="128" width="124" height="74" rx="12" fill="var(--surface)" stroke="var(--rule-2)"/><text x="358" y="170">Distribution</text>
+                <rect x="440" y="128" width="124" height="74" rx="12" fill="var(--surface)" stroke="var(--rule-2)"/><text x="502" y="170">Use</text>
+                <rect x="584" y="128" width="128" height="74" rx="12" fill="var(--bad-wash)" stroke="var(--bad)"/><text x="648" y="160">Disposal</text><text x="648" y="180" font-size="12.5" fill="var(--muted)">landfill / incineration</text>
+              </g>
+              <g stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ah)"><path d="M133 165h16"/><path d="M277 165h16"/><path d="M421 165h16"/><path d="M565 165h16"/></g>
+              <text x="70" y="108" text-anchor="middle" font-size="13" fill="var(--simple-ink)">"cradle"</text>
+              <text x="648" y="108" text-anchor="middle" font-size="13" fill="var(--bad)">"grave"</text>
+              <text x="360" y="258" text-anchor="middle" font-size="14" fill="var(--muted)">Each new product needs new raw materials. Value is lost at the end.</text>
+            </g>
+            <!-- circular -->
+            <g class="circg">
+              <circle cx="360" cy="165" r="112" fill="none" stroke="var(--ok)" stroke-width="2.2" class="flowline" opacity=".85"/>
+              <g font-size="14" text-anchor="middle">
+                <rect x="292" y="30" width="136" height="50" rx="12" fill="var(--surface)" stroke="var(--ok)"/><text x="360" y="52">Design for</text><text x="360" y="70">disassembly</text>
+                <rect x="410" y="140" width="130" height="50" rx="12" fill="var(--surface)" stroke="var(--ok)"/><text x="475" y="170">Manufacturing</text>
+                <rect x="300" y="252" width="120" height="50" rx="12" fill="var(--surface)" stroke="var(--ok)"/><text x="360" y="282">Use</text>
+                <rect x="178" y="140" width="134" height="50" rx="12" fill="var(--surface)" stroke="var(--ok)"/><text x="245" y="162">Take back</text><text x="245" y="180">&amp; recover</text>
+              </g>
+              <g font-size="12.5" fill="var(--muted)">
+                <text x="20" y="110">Biological cycle</text><text x="20" y="128">biodegradable materials</text><text x="20" y="146">return safely to nature</text>
+                <text x="566" y="110">Technical cycle</text><text x="566" y="128">metals and polymers go</text><text x="566" y="146">back into new products</text>
+              </g>
+              <path d="M178 165 C120 165 120 190 70 190" fill="none" stroke="var(--ok)" stroke-width="1.4" marker-end="url(#ahg)" stroke-dasharray="4 4"/>
+              <path d="M540 165 C600 165 600 190 650 190" fill="none" stroke="var(--ok)" stroke-width="1.4" marker-end="url(#ahg)" stroke-dasharray="4 4"/>
+              <text x="360" y="325" text-anchor="middle" font-size="14" fill="var(--muted)">Nothing becomes waste: every material is food for a new cycle.</text>
+            </g>
+          </svg>
+        </div>
+        <div class="cycfacts">
+          <div class="only-lin">
+            <h3>Cradle to Grave</h3>
+            <p class="small"><span class="en">The product's life is a straight line: raw materials are extracted (the cradle), the product is made, used and finally thrown away (the grave), usually into landfill or an incinerator. A <b>cradle-to-grave life cycle assessment (LCA)</b> measures the environmental impact over this whole path.</span><span class="de">Das Leben des Produkts ist eine gerade Linie: Rohstoffe werden abgebaut (die Wiege), das Produkt wird hergestellt, genutzt und am Ende weggeworfen (das Grab), meist auf die Deponie oder in die Verbrennung. Eine <b>Cradle-to-Grave-Ökobilanz (LCA)</b> misst die Umweltauswirkungen auf diesem ganzen Weg.</span></p>
+            <ul class="small">
+              <li><span class="en">The course text calls this the <b>linear model</b>: take, make, use, throw away.</span><span class="de">Der Kurstext nennt das das <b>lineare Modell</b>: nehmen, herstellen, nutzen, wegwerfen.</span></li>
+              <li><span class="en">Recycling here is often <b>downcycling</b>: the material loses quality.</span><span class="de">Recycling ist hier oft <b>Downcycling</b>: Das Material verliert an Qualität.</span></li>
+              <li><span class="en">Related term: <b>cradle to gate</b> = only from extraction to the factory gate.</span><span class="de">Verwandter Begriff: <b>Cradle to Gate</b> = nur vom Rohstoffabbau bis zum Werkstor.</span></li>
+            </ul>
+          </div>
+          <div class="only-circ">
+            <h3>Cradle to Cradle (C2C)</h3>
+            <p class="small"><span class="en">A design concept by the German chemist <b>Michael Braungart</b> and the US architect <b>William McDonough</b> (book, 2002). Its rule is "waste equals food": at the end of its life, every material becomes a nutrient for something new, so there is no grave.</span><span class="de">Ein Designkonzept des deutschen Chemikers <b>Michael Braungart</b> und des US-Architekten <b>William McDonough</b> (Buch, 2002). Die Regel lautet „Abfall ist Nahrung“: Am Ende seines Lebens wird jedes Material zum Nährstoff für etwas Neues, es gibt also kein Grab.</span></p>
+            <ul class="small">
+              <li><span class="en"><b>Biological nutrients</b> (e.g. natural fibres) can safely return to nature.</span><span class="de"><b>Biologische Nährstoffe</b> (z. B. Naturfasern) können sicher in die Natur zurückkehren.</span></li>
+              <li><span class="en"><b>Technical nutrients</b> (metals, polymers) circulate in closed loops without losing quality (<b>upcycling</b>).</span><span class="de"><b>Technische Nährstoffe</b> (Metalle, Polymere) zirkulieren in geschlossenen Kreisläufen ohne Qualitätsverlust (<b>Upcycling</b>).</span></li>
+              <li><span class="en">Engineers <b>design for disassembly</b>: parts can be separated, repaired, reused, refurbished and recycled.</span><span class="de">Ingenieure konstruieren <b>demontagegerecht</b>: Teile lassen sich trennen, reparieren, wiederverwenden, aufbereiten und recyceln.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details class="drawer c" style="margin-top:22px">
+      <summary><span class="bar"></span><span class="t"><span class="en">Engineering example: an EV battery</span><span class="de">Beispiel aus dem Maschinenbau: eine E-Auto-Batterie</span></span><span class="r"><span class="en">Think first, then open</span><span class="de">Erst überlegen, dann öffnen</span> <svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+      <div class="body">
+        <p class="small"><b>Cradle to grave:</b> <span class="en">lithium, nickel and cobalt are mined, the cells are produced, the car drives for about ten years, and the old pack is shredded or ends up as hazardous waste.</span><span class="de">Lithium, Nickel und Kobalt werden abgebaut, die Zellen produziert, das Auto fährt etwa zehn Jahre, und der alte Akku wird geschreddert oder landet als Sondermüll.</span></p>
+        <p class="small"><b>Cradle to cradle:</b> <span class="en">the pack is designed so that modules can be removed. Modules with enough capacity get a <b>second life</b> as stationary energy storage. Afterwards the metals are recovered and go back into new cells.</span><span class="de">Der Akku ist so konstruiert, dass sich die Module ausbauen lassen. Module mit genug Kapazität bekommen ein <b>zweites Leben</b> als stationärer Energiespeicher. Danach werden die Metalle zurückgewonnen und gehen in neue Zellen.</span></p>
+      </div>
+    </details>
+
+    <div class="panel pad" style="margin-top:12px">
+      <h3 class="serif"><span class="en">Key terms</span><span class="de">Schlüsselbegriffe</span></h3>
+      <div class="terms" id="c2cTerms"></div>
+    </div>
+
+    <div class="panel activity" style="margin-top:22px">
+      <div class="act-head"><div><div class="step-l"><span class="en">Exercise A</span><span class="de">Übung A</span></div><h3><span class="en">Grave or cradle? Sort the statements</span><span class="de">Grab oder Wiege? Sortiere die Aussagen</span></h3></div><div class="meta" id="m-cs"></div></div>
+      <div class="act-body"><div class="sortrow" id="c2cSort"></div></div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l"><span class="en">Exercise B</span><span class="de">Übung B</span></div><h3><span class="en">Complete the sentences</span><span class="de">Vervollständige die Sätze</span></h3></div><div class="meta" id="m-cg"></div></div>
+      <div class="act-body"><div class="qcards" id="c2cGaps"></div></div>
+    </div>
+
+    <details class="drawer s">
+      <summary><span class="bar"></span><span class="t"><span class="en">Exam-style question with a model answer</span><span class="de">Prüfungsfrage mit Musterlösung</span></span><span class="r"><span class="en">Write your own first</span><span class="de">Erst selbst schreiben</span> <svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+      <div class="body model">
+        <p class="muted" style="font-family:var(--sans);font-size:15px">Explain the difference between "cradle to grave" and "cradle to cradle". Give one example from engineering.</p>
+        <p>The term <i>cradle to grave</i> <span class="s-ink">describes</span> a linear product life. Raw materials <span class="s-ink">are extracted</span>, the product <span class="s-ink">is manufactured</span> and used, and at the end it <span class="s-ink">goes</span> to landfill or <span class="s-ink">is burned</span>. A life cycle assessment from cradle to grave <span class="s-ink">measures</span> the environmental impact of this whole chain.</p>
+        <p><i>Cradle to cradle</i>, a concept by Michael Braungart and William McDonough, <span class="s-ink">replaces</span> the grave with a new beginning. Products <span class="s-ink">are designed</span> so that their materials either return safely to nature as biological nutrients or go back into production as technical nutrients, without losing quality.</p>
+        <p>An example is the battery of an electric car. Today many manufacturers <span class="c-ink">are designing</span> battery packs for disassembly, so the modules can be reused as stationary storage and the metals can be recovered for new cells.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 4 VOCAB ================= -->
+<section id="vocab">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">4</div>
+      <div>
+        <h2><span class="en">Technical vocabulary from the course texts</span><span class="de">Fachvokabeln aus den Kurstexten</span></h2>
+        <p><span class="en">The terms come from the course materials: "A Sustainable Future", the Energy Transition handout and reading, the materials books, the engine glossary and the job applications guide.</span><span class="de">Die Begriffe stammen aus den Kursmaterialien: „A Sustainable Future“, Handout und Lesetext zur Energiewende, die Materialien-Bücher, das Motor-Glossar und der Leitfaden zu Bewerbungen.</span></p>
+      </div>
+    </header>
+
+    <div class="deckwrap">
+      <div>
+        <div class="filters" id="deckFilters"></div>
+        <button class="card3d" id="card" aria-label="Flashcard, tap to flip">
+          <div class="inner">
+            <div class="face front"><div class="src" id="cSrc"></div><div class="big" id="cEn"></div><div class="sub"><span class="en">Do you know the German word and the meaning? Tap to check.</span><span class="de">Kennst du das deutsche Wort und die Bedeutung? Zum Prüfen tippen.</span></div></div>
+            <div class="face back"><div class="src" id="cSrc2"></div><div class="big" id="cDe"></div><div class="def" id="cDef"></div></div>
+          </div>
+        </button>
+        <div class="deckctl">
+          <button class="btn again" id="dAgain"><span class="en">Not yet</span><span class="de">Noch nicht</span></button>
+          <button class="btn ok" id="dKnow"><span class="en">I knew it</span><span class="de">Gewusst</span></button>
+          <button class="btn" id="dDir"><span class="en">Switch to German → English</span><span class="de">Deutsch → Englisch abfragen</span></button>
+          <span class="count" id="dCount"></span>
+        </div>
+      </div>
+      <aside class="deckside">
+        <div class="panel">
+          <h4><span class="en">Your progress in this set</span><span class="de">Dein Fortschritt in diesem Set</span></h4>
+          <div class="meter"><div id="dMeter"></div></div>
+          <div class="small muted" id="dMeterTxt"></div>
+          <div class="vlist" id="dList"></div>
+          <button class="btn" id="dReset" style="margin-top:12px;width:100%"><span class="en">Reset this set</span><span class="de">Set zurücksetzen</span></button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="panel activity" style="margin-top:30px">
+      <div class="act-head"><div><div class="step-l">A Sustainable Future · Task 5</div><h3><span class="en">Complete the sentences with vocabulary from the text</span><span class="de">Ergänze die Sätze mit Vokabeln aus dem Text</span></h3></div><div class="meta" id="m-sf"></div></div>
+      <div class="act-body"><div class="qcards" id="sfGaps"></div></div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l">Handout Energy Transition</div><h3><span class="en">Listening for specific words</span><span class="de">Auf bestimmte Wörter hören</span></h3></div><div class="meta" id="m-et"></div></div>
+      <div class="act-body">
+        <div class="typelist typegap" id="etList"></div>
+        <div class="rbar"><button class="btn primary" data-check="et"><span class="en">Check answers</span><span class="de">Antworten prüfen</span></button><button class="btn" data-show="et"><span class="en">Show answers</span><span class="de">Lösungen zeigen</span></button><span class="score" id="etScore"></span></div>
+      </div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l">RC Energy Transition · Task 2</div><h3><span class="en">Find the word in the text with this meaning</span><span class="de">Finde das Wort im Text mit dieser Bedeutung</span></h3></div><div class="meta" id="m-rc"></div></div>
+      <div class="act-body">
+        <p class="muted small" style="margin-top:0"><span class="en">The words appear in the text in this order. These answers are our suggestions; the course did not upload a key.</span><span class="de">Die Wörter kommen in dieser Reihenfolge im Text vor. Die Lösungen sind unsere Vorschläge; im Kurs gibt es dafür kein Lösungsblatt.</span></p>
+        <div class="typelist typegap" id="rcList"></div>
+        <div class="rbar"><button class="btn primary" data-check="rc"><span class="en">Check answers</span><span class="de">Antworten prüfen</span></button><button class="btn" data-show="rc"><span class="en">Show answers</span><span class="de">Lösungen zeigen</span></button><span class="score" id="rcScore"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 WRITING ================= -->
+<section id="writing">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">5</div>
+      <div>
+        <h2><span class="en">Writing: difficulties engineers face on the job market</span><span class="de">Schreiben: Schwierigkeiten von Ingenieuren auf dem Arbeitsmarkt</span></h2>
+        <p><span class="en">This was a writing task in a past exam. Plan with the structure, borrow the phrases, write your own text, then compare it with the model answer.</span><span class="de">Das war eine Schreibaufgabe in einer früheren Prüfung. Plane mit dem Aufbau, nutze die Formulierungen, schreib deinen eigenen Text und vergleiche ihn dann mit der Musterlösung.</span></p>
+      </div>
+    </header>
+
+    <div class="grid2">
+      <div>
+        <details class="drawer s" open>
+          <summary><span class="bar"></span><span class="t"><span class="en">Structure in four parts</span><span class="de">Aufbau in vier Teilen</span></span><span class="r"><svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+          <div class="body small">
+            <p><b>1. <span class="en">Introduction</span><span class="de">Einleitung</span></b> · <span class="en">one or two sentences: engineering is a good career, but the market is changing.</span><span class="de">ein bis zwei Sätze: Ingenieur ist ein guter Beruf, aber der Markt verändert sich.</span></p>
+            <p><b>2. <span class="en">Main difficulties</span><span class="de">Hauptschwierigkeiten</span></b> · <span class="en">two or three problems, one per paragraph, each with a reason or example.</span><span class="de">zwei oder drei Probleme, je eines pro Absatz, jeweils mit Grund oder Beispiel.</span></p>
+            <p><b>3. <span class="en">Solutions</span><span class="de">Lösungen</span></b> · <span class="en">what graduates can do (internships, further training, networking).</span><span class="de">was Absolventen tun können (Praktika, Weiterbildung, Netzwerken).</span></p>
+            <p style="margin:0"><b>4. <span class="en">Conclusion</span><span class="de">Schluss</span></b> · <span class="en">a short summary and your opinion.</span><span class="de">eine kurze Zusammenfassung und deine Meinung.</span></p>
+          </div>
+        </details>
+        <details class="drawer c">
+          <summary><span class="bar"></span><span class="t"><span class="en">Ideas: typical difficulties</span><span class="de">Ideen: typische Schwierigkeiten</span></span><span class="r"><span class="en">Brainstorm first</span><span class="de">Erst selbst sammeln</span> <svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+          <div class="body small">
+            <ul style="margin:0;padding-left:18px">
+              <li><span class="en">Entry-level jobs that already ask for work experience</span><span class="de">Einstiegsjobs, die schon Berufserfahrung verlangen</span></li>
+              <li><span class="en">Structural change in the car industry (combustion engine → electric drive), job cuts</span><span class="de">Strukturwandel in der Autoindustrie (Verbrenner → E-Antrieb), Stellenabbau</span></li>
+              <li><span class="en">New skills required: software, data analysis, AI, sustainability</span><span class="de">Neue Kompetenzen gefragt: Software, Datenanalyse, KI, Nachhaltigkeit</span></li>
+              <li><span class="en">Soft skills and English for international teams</span><span class="de">Soft Skills und Englisch für internationale Teams</span></li>
+              <li><span class="en">Strong competition and automated applicant screening</span><span class="de">Starke Konkurrenz und automatisierte Bewerberauswahl</span></li>
+              <li><span class="en">Fixed-term contracts, relocation, salary expectations</span><span class="de">Befristete Verträge, Umzug, Gehaltsvorstellungen</span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="panel pad">
+        <h3 class="serif"><span class="en">Word bank</span><span class="de">Wortschatz</span></h3>
+        <div class="wbank" id="wbank"></div>
+      </div>
+    </div>
+
+    <div class="phrases" style="margin-top:22px" id="phrases"></div>
+
+    <div class="panel pad writing" style="margin-top:22px">
+      <h3 class="serif"><span class="en">Your text</span><span class="de">Dein Text</span></h3>
+      <p class="muted small" style="margin-top:0"><span class="en">Aim for about 200 to 250 words. Your draft is saved in this browser.</span><span class="de">Ziel sind etwa 200 bis 250 Wörter. Dein Entwurf wird in diesem Browser gespeichert.</span></p>
+      <textarea id="essay" placeholder="Nowadays, engineering is still a popular career, but …" aria-label="Your essay"></textarea>
+      <div class="wstats" id="wstats"></div>
+      <div class="rbar"><button class="btn primary" id="essayCheck"><span class="en">Check my text</span><span class="de">Text prüfen</span></button><button class="btn" id="essayModel"><span class="en">Show the model answer</span><span class="de">Musterlösung zeigen</span></button></div>
+      <ul class="checks" id="essayRes"></ul>
+    </div>
+
+    <div class="panel pad model" id="modelBox" style="margin-top:22px; display:none">
+      <h4>Challenges for Engineers on Today's Job Market</h4>
+      <p><span class="lk">Nowadays</span>, engineering <span class="s-ink">is</span> still seen as a safe career, but the job market for engineers <span class="c-ink">is changing</span> quickly, and graduates <span class="s-ink">face</span> several difficulties.</p>
+      <p><span class="lk">First of all</span>, many companies <span class="s-ink">want</span> experience. Even entry-level positions often <span class="s-ink">require</span> two or three years of work experience, which most graduates <span class="s-ink">do not have</span>. <span class="lk">As a result</span>, internships and working student jobs <span class="s-ink">play</span> a key role.</p>
+      <p><span class="lk">Secondly</span>, the industry itself <span class="c-ink">is going through</span> a structural change. In Germany, the automotive sector <span class="c-ink">is moving</span> from combustion engines to electric drives, and some manufacturers <span class="c-ink">are cutting</span> jobs. <span class="lk">At the same time</span>, new jobs <span class="c-ink">are appearing</span> in battery technology, software and renewable energy.</p>
+      <p><span class="lk">Furthermore</span>, the skills that employers expect <span class="c-ink">are changing</span>. Technical knowledge alone <span class="s-ink">is</span> no longer enough. Companies <span class="s-ink">look for</span> engineers who can analyse data, work in international teams and communicate fluently in English. Soft skills such as teamwork and problem-solving <span class="c-ink">are becoming</span> as important as hard skills.</p>
+      <p><span class="lk">Finally</span>, competition <span class="c-ink">is increasing</span>. Graduates <span class="s-ink">compete</span> with applicants from all over Europe, and software often <span class="s-ink">filters</span> applications before a person reads them. <span class="lk">Therefore</span>, a customised CV and a clear cover letter are essential.</p>
+      <p><span class="lk">In conclusion</span>, engineers still <span class="s-ink">have</span> good prospects, but they cannot rely on their degree alone. Those who gain practical experience, keep learning and present their skills clearly will find their place on the job market.</p>
+      <p class="small muted" style="font-family:var(--sans)"><span class="en">Colours: <span class="lk">linking words</span>, <span class="s-ink">Present Simple</span> (facts, general truths), <span class="c-ink">Present Continuous</span> (changes and trends happening now). About 250 words.</span><span class="de">Farben: <span class="lk">Bindewörter</span>, <span class="s-ink">Present Simple</span> (Fakten, allgemeine Wahrheiten), <span class="c-ink">Present Continuous</span> (Veränderungen und Trends, die gerade passieren). Etwa 250 Wörter.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a class="btn" href="index.html" style="text-decoration:none"><span class="en">Back to the tenses page</span><span class="de">Zurück zur Zeitformen-Seite</span></a>
+      <span><span class="en">Content based on the Moodle course "English for Mechanical Engineers", TH Nürnberg.</span><span class="de">Inhalte nach dem Moodle-Kurs „English for Mechanical Engineers“, TH Nürnberg.</span></span>
+    </div>
+    <h4><span class="en">Photo credits (Wikimedia Commons)</span><span class="de">Bildnachweise (Wikimedia Commons)</span></h4>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const B = (en, de, ar) => `<span class="en">${en}</span><span class="de">${de}</span>${ar != null ? `<span class="ar" dir="rtl">${ar}</span>` : ""}`;
+const NA = en => { const a = window.arWord ? arWord(en) : ""; return a ? `<span class="nar">${esc(a)}</span>` : ""; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/[\/\-]/g, " ").replace(/[.,!?;:]/g, "").replace(/\s+/g, " ").trim().replace(/realize/g, "realise").replace(/vice\b/g, "vise");
+
+/* ============ PREFS / SOUND / POINTS ============ */
+const root = document.documentElement, LS = "engEnglishPrefs";
+let prefs = {}; try { prefs = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+const state = { pts: 0, sound: prefs.sound !== false };
+const save = () => { try { localStorage.setItem(LS, JSON.stringify({ sound: state.sound, lang: root.dataset.lang, theme: root.dataset.theme })); } catch (e) {} };
+const ICON = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
+};
+function setLang(l) { root.dataset.lang = l; root.lang = l; $("#lang-en").setAttribute("aria-pressed", l === "en"); $("#lang-de").setAttribute("aria-pressed", l === "de"); $("#lang-ar").setAttribute("aria-pressed", l === "ar"); save(); }
+function setTheme(t) { root.dataset.theme = t; $("#themeBtn").innerHTML = t === "dark" ? ICON.sun : ICON.moon; save(); }
+function setSound(on) { state.sound = on; $("#soundBtn").innerHTML = on ? ICON.on : ICON.off; save(); }
+$("#lang-en").onclick = () => setLang("en"); $("#lang-de").onclick = () => setLang("de"); $("#lang-ar").onclick = () => setLang("ar");
+$("#themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+$("#soundBtn").onclick = () => setSound(!state.sound);
+setLang(prefs.lang || "en"); setTheme(prefs.theme || "dark"); setSound(state.sound);
+
+let actx;
+function tone(f, s, d, type = "sine", v = .08) { const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, actx.currentTime + s); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + s + d); o.connect(g).connect(actx.destination); o.start(actx.currentTime + s); o.stop(actx.currentTime + s + d + .02); }
+function sfx(k) { if (!state.sound) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (k === "ok") { tone(660, 0, .12); tone(880, .08, .2); } else if (k === "no") tone(220, 0, .2, "triangle", .07); else tone(520, 0, .07, "sine", .05); } catch (e) {} }
+function addPts(n, ev) {
+  if (!n) return; state.pts += n; $("#xp").textContent = state.pts;
+  const x = ev && ev.clientX ? ev.clientX : innerWidth / 2, y = ev && ev.clientY ? ev.clientY : innerHeight / 2;
+  const d = document.createElement("div"); d.className = "floatxp"; d.textContent = "+" + n; d.style.left = (x - 12) + "px"; d.style.top = (y - 26) + "px"; document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+  $("#xpBox").classList.remove("bump"); void $("#xpBox").offsetWidth; $("#xpBox").classList.add("bump");
+}
+const days = Math.ceil((new Date("2027-01-30T08:00:00") - new Date()) / 864e5);
+$("#daysLeft").textContent = days > 0 ? days : "0";
+
+/* ============ DATA: TOOLS (course matching task + crossword) ============ */
+const TOOLS = [
+  { k: "hammer", en: "hammer", de: "Hammer", def: "A tool with a hammerhead and a claw used for driving nails." },
+  { k: "allen", en: "Allen wrench", alt: ["allen key", "hex key"], de: "Inbusschlüssel", def: "A hand tool with a variety of hexagonal keys for tightening screws." },
+  { k: "screwdriver", en: "screwdriver", de: "Schraubendreher", def: "A tool with a rotating, replaceable tip used to turn screws." },
+  { k: "pliers", en: "pliers", de: "Zange (Kombizange)", def: "A tool for gripping, bending and cutting wire." },
+  { k: "wrench", en: "wrench", alt: ["spanner"], de: "Schraubenschlüssel", def: "A hand tool for adjusting and tightening nuts and bolts." },
+  { k: "socket", en: "socket wrench", de: "Steckschlüssel", def: "A handheld tool used for fastening screws (and nuts) with interchangeable sockets." },
+  { k: "saw", en: "saw", de: "Säge", def: "A tool for cutting or shaping materials with teeth." },
+  { k: "drill", en: "drill", de: "Bohrmaschine", def: "A power tool for drilling holes in various materials." },
+  { k: "circular", en: "circular saw", de: "Kreissäge", def: "A power tool for cutting materials in a straight line." },
+  { k: "belt", en: "belt sander", de: "Bandschleifer", def: "A tool for smoothing or shaping wood or metal by removing material." },
+  { k: "jigsaw", en: "jigsaw", de: "Stichsäge", def: "A versatile cutting tool for curved or straight lines." },
+  { k: "grinder", en: "angle grinder", de: "Winkelschleifer („Flex“)", def: "A power tool for grinding, cutting and polishing materials." },
+  { k: "tape", en: "tape measure", de: "Maßband", def: "A handheld tool for measuring lengths and dimensions." },
+  { k: "chisel", en: "chisel", de: "Meißel / Stechbeitel", def: "A hand tool for carving, cutting or shaping wood or metal." },
+  { k: "level", en: "level", de: "Wasserwaage", def: "A tool for levelling surfaces or ensuring a straight line." },
+  { k: "calipers", en: "calipers", alt: ["caliper"], de: "Messschieber", def: "A tool for accurately measuring dimensions and distances." },
+  { k: "vise", en: "vise", alt: ["vice"], de: "Schraubstock", def: "A tool for holding and clamping workpieces securely." },
+  { k: "hacksaw", en: "hacksaw", de: "Metallsäge (Bügelsäge)", def: "A hand tool for cutting metal, plastic or wood." },
+  { k: "strippers", en: "wire strippers", alt: ["wire stripper"], de: "Abisolierzange", def: "A hand tool for stripping insulation from wires." },
+  { k: "spirit", en: "spirit level", de: "Wasserwaage (Libelle)", def: "A tool for checking if a surface is level or plumb." },
+  { k: "file", en: "file", de: "Feile", def: "Used to create smooth edges or to create a new shape or profile.", cw: true },
+  { k: "ratchet", en: "ratchet", de: "Ratsche (Knarre)", def: "Allows continuous rotary motion in only one direction while preventing motion in the opposite direction.", cw: true },
+  { k: "clamp", en: "clamp", de: "Schraubzwinge", def: "Used to hold objects together tightly to prevent separation or movement.", cw: true },
+  { k: "cordless", en: "cordless drill", de: "Akkuschrauber", def: "Used to drill pilot holes and fasten screws.", cw: true }
+];
+const PPE = [
+  { k: "hardhat", en: "hard hat", de: "Schutzhelm", prot: ["impact", "falling objects"], protDe: "Stöße, herabfallende Gegenstände" },
+  { k: "glasses", en: "safety glasses", de: "Schutzbrille (Bügelbrille)", prot: ["flying particles", "chips and splinters"], protDe: "umherfliegende Teilchen, Späne und Splitter" },
+  { k: "goggles", en: "safety goggles", de: "Schutzbrille (Vollsicht)", prot: ["mists, vapours", "chemical splashes", "dust"], protDe: "Nebel, Dämpfe, Chemikalienspritzer, Staub" },
+  { k: "faceshield", en: "face shield", de: "Gesichtsschutzschild", prot: ["sparks", "splashes", "flying debris"], protDe: "Funken, Spritzer, umherfliegende Teile" },
+  { k: "earmuffs", en: "earmuffs", de: "Kapselgehörschutz", prot: ["noise (reduces it by 15–40 dB)"], protDe: "Lärm (reduziert um 15–40 dB)" },
+  { k: "earplugs", en: "earplugs", de: "Gehörschutzstöpsel", prot: ["noise"], protDe: "Lärm" },
+  { k: "gloves", en: "protective gloves", de: "Schutzhandschuhe", prot: ["cuts", "heat", "chemicals"], protDe: "Schnitte, Hitze, Chemikalien" },
+  { k: "boots", en: "safety boots", de: "Sicherheitsschuhe (Stahlkappe)", prot: ["crushing", "falling objects", "sharp objects underfoot"], protDe: "Quetschungen, herabfallende Gegenstände, spitze Gegenstände" },
+  { k: "vest", en: "high-visibility vest", de: "Warnweste", prot: ["not being seen by vehicles"], protDe: "von Fahrzeugen übersehen werden" },
+  { k: "respirator", en: "respirator (dust mask)", de: "Atemschutzmaske", prot: ["dust", "fumes"], protDe: "Staub, Rauch und Dämpfe" },
+  { k: "labcoat", en: "lab coat", de: "Laborkittel", prot: ["spills and splashes on clothing"], protDe: "Verschüttetes und Spritzer auf der Kleidung" }
+];
+const HAZ = [
+  ["hazard", "Gefahr, Gefährdung", "Something that can cause harm, e.g. noise, heat or moving parts."],
+  ["impact", "Stoß, Aufprall", "A hard hit; a hard hat protects your head from impact."],
+  ["falling objects", "herabfallende Gegenstände", "Tools or parts that drop from above."],
+  ["flying particles / debris", "umherfliegende Teilchen", "Small pieces thrown off by grinding, drilling or sawing."],
+  ["mists and vapours", "Nebel und Dämpfe", "Tiny liquid drops or gases in the air (US: vapors)."],
+  ["noise", "Lärm", "Loud sound that can damage your hearing over time."],
+  ["fumes", "Rauch, giftige Dämpfe", "Harmful gas or smoke, e.g. from welding."],
+  ["crushing", "Quetschen", "Being pressed hard between two heavy objects."]
+];
+const CLUES = [
+  ["Protects from impact and falling objects (2 words)", "hard hat"],
+  ["A tool of hexagonal cross-section used to drive bolts and screws that have a hexagonal socket in the head (2 words)", "allen wrench"],
+  ["Used to create smooth edges or create a new shape or profile", "file"],
+  ["Phillips or flathead", "screwdriver"],
+  ["Uses a toothed or abrasive disc or blade to cut different materials using a rotary motion spinning around an arbor (2 words)", "circular saw"],
+  ["Allows continuous linear or rotary motion in only one direction while preventing motion in the opposite direction", "ratchet"],
+  ["Thin metal strip with teeth on one edge or a thin metal disk with teeth on the periphery", "saw"],
+  ["A hand-operated tool for holding and gripping small articles or for bending and cutting wire", "pliers"],
+  ["Consists of a stout lever with a notch at one or both ends for gripping the bolt or nut", "wrench"],
+  ["Used to hold objects together in a tight manner to prevent separation or movement", "clamp"],
+  ["Tool used for making round holes or driving fasteners", "drill"],
+  ["A tool consisting of a weighted head fixed to a long handle that is swung to deliver an impact to a small area of an object", "hammer"],
+  ["Used for removing excess material from a piece (2 words)", "angle grinder"],
+  ["Protect eyes from mists, vapors, etc.", "goggles"],
+  ["Used in shaping and finishing wood and other materials (2 words)", "belt sander"],
+  ["Uses a reciprocating blade to cut irregular curves", "jigsaw"],
+  ["Danger", "hazard"],
+  ["Used for taking room or wall measurements (2 words)", "tape measure"],
+  ["Used to drill pilot holes and fasten screws (2 words)", "cordless drill"],
+  ["Can reduce noise by 15–40 dB", "earmuffs"]
+];
+const SRC = {"hammer":["Claw_hammer-1.jpg","Shakespeare at en.wikipedia","CC BY-SA 3.0"],"allen":["Set_of_eight_hex_allen_keys_on_ring_on_table.jpg","Leon Brooks","Public domain"],"screwdriver":["Black_screwdriver.png","多多123","CC BY 4.0"],"pliers":["2023_Kombinerki_(1).jpg","Jacek Halicki","CC BY-SA 4.0"],"wrench":["Gedore_No._7_combination_wrenches_6–19_mm.jpg","Lucasbosch","CC BY-SA 3.0"],"socket":["Socket_set_with_two_ratchets_in_box_(photographed_on_snow).jpeg","Pittigrilli","CC BY-SA 4.0"],"ratchet":["Socket_wrench_and_sockets.JPG","Kae","CC BY-SA 3.0"],"saw":["Swedish_hand_saw_No_315_by_AB_Stridsberg_and_Bioerck_second_half_of_20th_century.jpg","R. Henrik Nilsson","CC BY 4.0"],"drill":["Cordless_electric_(screw)_drill.jpg","Fructibus","CC0"],"circular":["DeWalt_circular_saw.jpg","Mark Hunter","CC BY 2.0"],"belt":["Belt_sander_bosch.jpg","Luigi Zanasi","CC BY-SA 2.0 ca"],"jigsaw":["Makita_DJV181.jpg","Widar23","CC BY-SA 4.0"],"grinder":["AngleGrinder.jpg","Wikimedia Commons user","CC BY-SA 2.0"],"tape":["B&Q_Tape_Measure.jpg","多多123","CC BY 4.0"],"chisel":["Chisel_wood_24mm.jpg","Za","CC BY-SA 3.0"],"level":["Mid_20th_century_GGC_Gjuteri_aluminium_spirit_level_made_in_Eskilstuna_Sweden.jpg","R. Henrik Nilsson","CC BY 4.0"],"spirit":["Waterpass.jpg","Dmitry Makeev","CC BY-SA 4.0"],"calipers":["2020_Suwmiarka_cyfrowa.jpg","Jacek Halicki","CC BY-SA 4.0"],"vise":["An_engineer's_vise.jpg","Dmitry Makeev","CC BY-SA 4.0"],"hacksaw":["Hacksaw_with_grey_handle.jpg","Luke Milburn","CC BY 2.0"],"strippers":["Wire_stripper_goot_JAPAN_01.jpg","Shampoorobot (ja.wikipedia)","CC BY-SA 3.0"],"file":["2023_Iglaki_diamentowe.jpg","Jacek Halicki","CC BY-SA 4.0"],"clamp":["Charade_20_answer.jpg","Andy / Andrew Fogg","CC BY 2.0"],"cordless":["Makita_Drill_(4317067300).jpg","Chad Swaney","CC BY-SA 2.0"],"hardhat":["Ameriza-entilated_safety_helmet.jpg","Wishofflying","CC BY-SA 4.0"],"goggles":["Safety_Goggles.jpg","DJSparky","CC BY-SA 4.0"],"glasses":["2023_Okulary_ochronne_(1).jpg","Jacek Halicki","CC BY-SA 4.0"],"faceshield":["Zshield_Flex_Face_Shield,_designed_by_Scott_Henderson,_2020.jpg","Shenderson1","CC0"],"earmuffs":["Ear_muff_white_bg.jpg","fir0002 (flagstaffotos)","GFDL 1.2"],"earplugs":["A_pair_of_orange_foam_earplugs.jpg","Sokolikmawwer0","CC BY-SA 3.0"],"gloves":["Chainsaw_gloves.JPG","Andy Dingley","CC BY-SA 3.0"],"boots":["DeWalt_Newark_steel_toe_work_boots.jpg","Best For My Feet","CC BY 3.0"],"vest":["Warnweste_gelb.jpg","Magnus Mertens","CC BY-SA 2.0 de"],"respirator":["Cone-88240_1920.jpg","byrev","CC0"],"labcoat":["Lab_coat_and_scrubs.jpg","Samir","CC BY-SA 3.0"]};
+const FIT = new Set(["screwdriver", "saw", "hacksaw", "level", "spirit", "file", "chisel", "hammer"]);
+const img = k => `assets/img/kit/${k}.jpg`;
+$("#credits").innerHTML = Object.entries(SRC).map(([k, [f, by, lic]]) => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">${esc(f.replace(/_/g, " ").replace(/\.(jpe?g|png)$/i, ""))}</a>, ${esc(by)} (${lic})</li>`).join("")
+  + `<li>${B("Section photos: see the credits on the tenses page.", "Fotos der Themenkarten: siehe Bildnachweise auf der Zeitformen-Seite.")}</li>`;
+
+/* ============ 1 TOOL GRID ============ */
+$("#toolGrid").innerHTML = TOOLS.map((t, i) => `
+  <button class="kit" data-i="${i}" aria-label="Tool ${i + 1}">
+    <div class="ph${FIT.has(t.k) ? " fit" : ""}"><img src="${img(t.k)}" alt="${esc(t.en)}" loading="lazy"></div>
+    <div class="tx"><span class="hidden-n">${B("Tap to check", "Zum Prüfen tippen")}</span>
+      <div class="names"><span class="en-n">${esc(t.en)}</span><span class="de-n">${esc(t.de)}${NA(t.en)}</span></div>
+      <div class="def">${esc(t.def)}</div>
+      ${t.cw ? `<span class="tag c">${B("crossword", "Kreuzworträtsel")}</span>` : ""}
+    </div>
+  </button>`).join("");
+$$("#toolGrid .kit").forEach(k => k.onclick = () => { k.classList.toggle("open"); sfx("flip"); });
+function kitMode(test) { $("#toolGrid").classList.toggle("testmode", test); $("#kitTest").setAttribute("aria-pressed", test); $("#kitLearn").setAttribute("aria-pressed", !test); $$("#toolGrid .kit").forEach(k => k.classList.remove("open")); }
+$("#kitTest").onclick = () => kitMode(true); $("#kitLearn").onclick = () => kitMode(false);
+
+/* tool quiz */
+let tq = { order: shuffle(TOOLS.map((_, i) => i)), pos: 0, right: 0, done: 0, answered: false };
+function tqRender() {
+  if (tq.pos >= tq.order.length) { tq.order = shuffle(tq.order); tq.pos = 0; }
+  const t = TOOLS[tq.order[tq.pos]]; tq.answered = false;
+  $("#tqImg").src = img(t.k); $("#tqImg").alt = "";
+  $("#tqDef").textContent = t.def;
+  const wrong = shuffle(TOOLS.filter(x => x !== t)).slice(0, 3);
+  $("#tqOpts").innerHTML = shuffle([t, ...wrong]).map(x => `<button class="pill" data-k="${x.k}">${esc(x.en)}</button>`).join("");
+  $("#tqFb").innerHTML = "";
+  $$("#tqOpts .pill").forEach(p => p.onclick = ev => {
+    if (tq.answered) return; tq.answered = true; tq.done++;
+    const ok = p.dataset.k === t.k; if (ok) { tq.right++; addPts(5, ev); sfx("ok"); } else sfx("no");
+    $$("#tqOpts .pill").forEach(x => { x.disabled = true; if (x.dataset.k === t.k) x.classList.add(ok ? "right" : "reveal-right"); else if (x !== p) x.classList.add("dim"); });
+    if (!ok) p.classList.add("wrong");
+    $("#tqFb").innerHTML = `<div class="why ${ok ? "ok" : "no"}"><span class="mk">${ok ? "✓" : "✕"}</span><span><b class="ans">${esc(t.en)}</b> = ${esc(t.de)}${NA(t.en)}</span></div>`;
+    $("#tqScore").innerHTML = `${tq.right} / ${tq.done} ${B("correct", "richtig")}`;
+  });
+  $("#tqMeta").innerHTML = `${B("Round", "Runde")} ${tq.pos + 1} / ${tq.order.length}`;
+}
+$("#tqNext").onclick = () => { tq.pos++; tqRender(); };
+tqRender();
+
+/* crossword clues */
+$("#clues").innerHTML = CLUES.map(([c, a], i) => `<div class="clue"><span class="n">${i + 1}</span><div><p>${esc(c)}</p><input data-i="${i}" autocomplete="off" spellcheck="false" aria-label="Answer ${i + 1}"><span class="len">(${a.split(" ").map(w => w.length).join(", ")})</span></div></div>`).join("");
+const cwDone = new Set();
+function cwCheck(ev) {
+  let right = 0, gained = 0;
+  $$("#clues input").forEach(inp => {
+    const i = +inp.dataset.i, a = CLUES[i][1];
+    if (inp.classList.contains("shown")) return;
+    if (!inp.value.trim()) { inp.classList.remove("no"); return; }
+    const ok = norm(inp.value) === norm(a) || (a === "allen wrench" && /^allen (key|wrench)$/.test(norm(inp.value)));
+    inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok);
+    if (ok) { right++; inp.readOnly = true; if (!cwDone.has(i)) { cwDone.add(i); gained += 5; } }
+  });
+  addPts(gained, ev); sfx(right ? "ok" : "no");
+  $("#cwScore").innerHTML = `${right} / 20 ${B("correct", "richtig")}`;
+}
+$("#cwCheck").onclick = cwCheck;
+$("#cwShow").onclick = () => $$("#clues input").forEach(inp => { if (!inp.classList.contains("ok")) { inp.value = CLUES[+inp.dataset.i][1]; inp.classList.remove("no"); inp.classList.add("shown"); inp.readOnly = true; } });
+$("#clues").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") cwCheck(e); });
+
+/* ============ 2 PPE ============ */
+$("#ppeGrid").innerHTML = PPE.map(p => `<div class="ppe"><div class="ph"><img src="${img(p.k)}" alt="${esc(p.en)}" loading="lazy"></div><div><b>${esc(p.en)}</b><div class="de-n">${esc(p.de)}${NA(p.en)}</div><div class="prot">${B("Protects against", "Schützt vor")}: <i>${B(esc(p.prot.join(", ")), esc(p.protDe), esc(arWord("prot:" + p.k)))}</i></div></div></div>`).join("");
+$("#hazards").innerHTML = HAZ.map(([en, de, d]) => `<div class="term"><b>${esc(en)}</b> <span class="de-n">${esc(de)}${NA(en)}</span><p>${esc(d)}</p></div>`).join("");
+
+/* generic single-choice card set */
+function choiceSet(el, meta, items) {
+  let right = 0, done = 0;
+  const upd = () => $(meta).innerHTML = done ? `${right} ${B("correct of", "richtig von")} ${items.length}` : `${items.length} ${B("questions", "Fragen")}`;
+  el.innerHTML = items.map((it, i) => `<div class="qcard" data-i="${i}">${it.img ? `<div class="qimg"><img src="${img(it.img)}" alt="" loading="lazy"></div>` : ""}<div class="qbody"><div class="topic">${it.topic || ""}</div><div style="margin-bottom:8px">${it.q}</div><div class="opts">${shuffle(it.o.map((o, j) => [o, j])).map(([o, j]) => `<button class="pill" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div></div></div>`).join("");
+  $$(".qcard", el).forEach(card => {
+    const it = items[+card.dataset.i];
+    $$(".pill", card).forEach(p => p.onclick = ev => {
+      const ok = +p.dataset.j === it.a; done++; if (ok) { right++; addPts(5, ev); sfx("ok"); } else sfx("no");
+      $$(".pill", card).forEach(x => { x.disabled = true; if (+x.dataset.j === it.a) x.classList.add(ok ? "right" : "reveal-right"); else if (x !== p) x.classList.add("dim"); });
+      if (!ok) p.classList.add("wrong");
+      if (it.why) $(".fb", card).innerHTML = `<div class="why ${ok ? "ok" : "no"}"><span class="mk">${ok ? "✓" : "✕"}</span><span>${it.why}</span></div>`;
+      upd();
+    });
+  });
+  upd();
+}
+choiceSet($("#ppeQuiz"), "#m-pq", [
+  { q: "You are cutting steel with an angle grinder and sparks are flying towards your face.", o: ["face shield", "earplugs", "lab coat"], a: 0, why: B("A face shield protects the whole face from sparks. Wear safety glasses under it.", "Ein Gesichtsschutzschild schützt das ganze Gesicht vor Funken. Darunter eine Schutzbrille tragen.") },
+  { q: "A crane is lifting loads above the construction site.", o: ["hard hat", "safety goggles", "respirator"], a: 0, why: B("Falling objects: wear a hard hat.", "Herabfallende Gegenstände: Schutzhelm tragen.") },
+  { q: "The compressor test bench is very loud (about 95 dB).", o: ["earmuffs", "protective gloves", "high-visibility vest"], a: 0, why: B("Noise: earmuffs reduce it by 15–40 dB.", "Lärm: Kapselgehörschutz reduziert ihn um 15–40 dB.") },
+  { q: "You are mixing a cleaning chemical that gives off vapours.", o: ["safety goggles", "safety boots", "hard hat"], a: 0, why: B("Goggles seal around the eyes and protect from mists, vapours and splashes.", "Eine Vollsichtbrille schließt dicht ab und schützt vor Nebel, Dämpfen und Spritzern.") },
+  { q: "You are working next to forklift trucks in the warehouse.", o: ["high-visibility vest", "earplugs", "face shield"], a: 0, why: B("Drivers must be able to see you.", "Fahrer müssen dich sehen können.") },
+  { q: "You are carrying heavy steel parts that could fall on your feet.", o: ["safety boots", "lab coat", "safety glasses"], a: 0, why: B("Steel toe caps protect against crushing.", "Stahlkappen schützen vor Quetschungen.") },
+  { q: "You are sanding a wooden panel and there is fine dust in the air.", o: ["respirator (dust mask)", "hard hat", "earmuffs"], a: 0, why: B("Dust: protect your lungs with a respirator.", "Staub: Schütze deine Lunge mit einer Atemschutzmaske.") },
+  { q: "You are handling sheet metal with sharp edges.", o: ["protective gloves", "safety goggles", "high-visibility vest"], a: 0, why: B("Sharp edges cause cuts: wear protective gloves.", "Scharfe Kanten verursachen Schnitte: Schutzhandschuhe tragen.") }
+]);
+
+/* ============ 3 C2C ============ */
+function setCycle(circ) { $("#cyc").classList.toggle("circ", circ); $("#cLin").setAttribute("aria-pressed", !circ); $("#cCirc").setAttribute("aria-pressed", circ); sfx("flip"); }
+$("#cLin").onclick = () => setCycle(false); $("#cCirc").onclick = () => setCycle(true);
+const C2T = [
+  ["life cycle", "Lebenszyklus", "All stages of a product from raw material to end of life."],
+  ["life cycle assessment (LCA)", "Ökobilanz", "A method that measures the environmental impact of a product over its life."],
+  ["raw material extraction", "Rohstoffabbau", "Taking natural materials out of the ground or the environment."],
+  ["linear model", "lineares Modell", "Take, make, use, throw away."],
+  ["circular economy", "Kreislaufwirtschaft", "Keeps products and materials in use for as long as possible."],
+  ["end of life", "Lebensende", "The point when a product is no longer used."],
+  ["landfill", "Deponie, Mülldeponie", "A place where waste is buried in the ground."],
+  ["incineration", "Verbrennung", "Burning waste, sometimes to produce energy."],
+  ["downcycling", "Downcycling", "Recycling into a material of lower quality."],
+  ["upcycling", "Upcycling", "Recycling into something of equal or higher quality."],
+  ["biological / technical nutrients", "biologische / technische Nährstoffe", "Materials that return to nature / to industry in C2C."],
+  ["design for disassembly", "demontagegerechte Konstruktion", "Designing so that parts can be taken apart easily."],
+  ["refurbishment", "Aufbereitung, Generalüberholung", "Repairing and updating a used product so it can be sold again."],
+  ["remanufacturing", "Wiederaufbereitung", "Rebuilding a used product to the quality of a new one."]
+];
+$("#c2cTerms").innerHTML = C2T.map(([en, de, d]) => `<div class="term"><b>${esc(en)}</b> <span class="de-n">${esc(de)}${NA(en)}</span><p>${esc(d)}</p></div>`).join("");
+const SORT = shuffle([
+  ["Products are designed to be used and then thrown away.", 0],
+  ["At the end of its life, the product goes to landfill or is burned.", 0],
+  ["The model follows a take, make, use, dispose chain.", 0],
+  ["Recycling usually means downcycling: the material loses quality.", 0],
+  ["Raw materials are extracted again for every new product.", 0],
+  ["Waste from one product becomes the raw material for the next.", 1],
+  ["Products are designed for disassembly.", 1],
+  ["Materials circulate in biological or technical cycles.", 1],
+  ["A used EV battery gets a second life as stationary storage.", 1],
+  ["Materials keep their quality or are upcycled.", 1]
+]);
+let sRight = 0, sDone = 0;
+$("#c2cSort").innerHTML = SORT.map(([s, a], i) => `<div class="stmt" data-i="${i}"><span>${esc(s)}</span><div class="opts"><button class="pill" data-j="0">Cradle to Grave</button><button class="pill" data-j="1">Cradle to Cradle</button></div></div>`).join("");
+const updS = () => $("#m-cs").innerHTML = sDone ? `${sRight} ${B("correct of", "richtig von")} 10` : `10 ${B("statements", "Aussagen")}`;
+$$("#c2cSort .stmt").forEach(row => {
+  const a = SORT[+row.dataset.i][1];
+  $$(".pill", row).forEach(p => p.onclick = ev => {
+    const ok = +p.dataset.j === a; sDone++; if (ok) { sRight++; addPts(5, ev); sfx("ok"); } else sfx("no");
+    $$(".pill", row).forEach(x => { x.disabled = true; if (+x.dataset.j === a) x.classList.add(ok ? "right" : "reveal-right"); else x.classList.add(ok ? "dim" : "wrong"); });
+    updS();
+  });
+});
+updS();
+choiceSet($("#c2cGaps"), "#m-cg", [
+  { q: "A life cycle ____ measures the environmental impact of a product from cradle to grave.", o: ["assessment", "extraction", "downtime"], a: 0 },
+  { q: "In the cradle-to-grave model, many products end up in ____.", o: ["landfill", "infrastructure", "sanitation"], a: 0 },
+  { q: "Cradle to cradle treats waste as a ____ for new products.", o: ["resource", "hazard", "landfill"], a: 0 },
+  { q: "Metals and polymers are technical ____ that should circulate in closed loops.", o: ["nutrients", "tools", "emissions"], a: 0 },
+  { q: "Engineers should design products for ____ so that parts can be separated easily.", o: ["disassembly", "downtime", "extraction"], a: 0 },
+  { q: "When the quality of a recycled material decreases, we call it ____.", o: ["downcycling", "upcycling", "refurbishment"], a: 0 },
+  { q: "A ____ keeps products and materials in use for as long as possible.", o: ["circular economy", "linear model", "greenhouse effect"], a: 0 },
+  { q: "Predictive maintenance can reduce ____ and unnecessary replacement parts.", o: ["downtime", "sanitation", "landfill"], a: 0 }
+]);
+
+/* ============ 4 VOCAB DECK ============ */
+const SETS = {
+  sust: { name: B("A Sustainable Future", "A Sustainable Future"), w: [
+    ["resource extraction", "Rohstoffabbau, Ressourcenentnahme", "The removal of natural materials from the environment."],
+    ["greenhouse gases", "Treibhausgase", "Gases in the atmosphere that contribute to global warming."],
+    ["energy efficiency", "Energieeffizienz", "Using less energy to achieve the same result."],
+    ["low-carbon", "CO₂-arm, kohlenstoffarm", "Producing relatively small amounts of carbon emissions."],
+    ["circular economy", "Kreislaufwirtschaft", "A system in which products and materials are kept in use for as long as possible."],
+    ["predictive maintenance", "vorausschauende Wartung", "Upkeep based on data that helps identify problems before failure."],
+    ["downtime", "Ausfallzeit, Stillstandszeit", "A period when a machine or system is not operating."],
+    ["infrastructure", "Infrastruktur", "Systems and structures such as roads, power networks and charging stations."],
+    ["sanitation", "Sanitärversorgung, Abwasserentsorgung", "Systems that provide safe disposal of human waste and protect public health."],
+    ["environmental impact", "Umweltauswirkung", "The effect an activity has on the natural world."],
+    ["wastewater treatment", "Abwasserbehandlung", "Cleaning used water before it returns to nature."],
+    ["refurbishment", "Aufbereitung, Generalüberholung", "Repairing and updating a used product so it can be used again."]
+  ]},
+  energy: { name: B("Energy transition", "Energiewende"), w: [
+    ["energy transition", "Energiewende", "The shift from fossil fuels to sustainable, mainly renewable energy."],
+    ["renewable energy", "erneuerbare Energie", "Energy from sources that are naturally replaced, e.g. sun, wind, water."],
+    ["sustainable", "nachhaltig", "Able to continue for a long time without damaging the environment."],
+    ["fossil fuels", "fossile Brennstoffe", "Coal, oil and natural gas."],
+    ["greenhouse effect", "Treibhauseffekt", "Gases in the atmosphere trap heat, so the Earth warms up."],
+    ["extraction", "Förderung, Gewinnung", "Getting oil, gas or minerals out of the ground."],
+    ["to curb", "eindämmen, bremsen", "To limit or control something bad."],
+    ["carbon balance", "CO₂-Bilanz", "The difference between carbon released and carbon absorbed."],
+    ["storage vs. store", "Speicherung vs. speichern", "Storage is the noun (energy storage); store is the verb."],
+    ["demand-side management", "Laststeuerung, Lastmanagement", "Changing when and how much energy consumers use."],
+    ["decentralized generation", "dezentrale Erzeugung", "Many small power producers instead of a few big plants."],
+    ["grid", "Stromnetz", "The network that transmits and distributes electricity."],
+    ["feasible", "machbar, durchführbar", "Capable of being done."],
+    ["photovoltaic", "Photovoltaik", "Turning sunlight directly into electricity."],
+    ["geothermal energy", "Erdwärme, Geothermie", "Heat from inside the Earth."],
+    ["biomass", "Biomasse", "Plant or animal material used as fuel."],
+    ["hydropower", "Wasserkraft", "Electricity generated by moving water."]
+  ]},
+  materials: { name: B("Materials", "Werkstoffe"), w: [
+    ["hardness", "Härte", "Resistance of a material to scratching or indentation."],
+    ["tensile strength", "Zugfestigkeit", "The maximum stress a material can take when it is pulled."],
+    ["polymer", "Polymer, Kunststoff", "A large molecule made of many repeated small units (monomers)."],
+    ["monomer", "Monomer", "A small molecule that joins with others to form a polymer."],
+    ["composite material", "Verbundwerkstoff", "Two or more materials combined, e.g. carbon fibres in resin."],
+    ["matrix", "Matrix", "The material in a composite that holds the reinforcement together."],
+    ["reinforcement", "Verstärkung", "Fibres or particles that make a composite stronger."],
+    ["resin", "Harz", "A sticky liquid that hardens; used as matrix in composites."],
+    ["isotropic", "isotrop", "Having the same properties in all directions."],
+    ["Poisson's ratio", "Querkontraktionszahl", "How much a material gets thinner when it is stretched."],
+    ["shear modulus", "Schubmodul", "A material's stiffness when a shear force acts on it."],
+    ["stress–strain diagram", "Spannungs-Dehnungs-Diagramm", "A graph of how a material deforms under load."]
+  ]},
+  engine: { name: B("Engine glossary", "Motor-Glossar"), w: [
+    ["camshaft", "Nockenwelle", "A shaft with cams that opens and closes the valves."],
+    ["crankshaft", "Kurbelwelle", "Turns the up-and-down motion of the pistons into rotation."],
+    ["piston", "Kolben", "Moves up and down inside the cylinder."],
+    ["reciprocating engine", "Hubkolbenmotor", "An engine in which pistons move back and forth."],
+    ["reciprocating motion", "Hin- und Herbewegung", "Repeated back-and-forth or up-and-down movement."],
+    ["rocker arm", "Kipphebel", "A lever that transfers the cam's movement to a valve."],
+    ["spark plug", "Zündkerze", "Produces the spark that ignites the fuel-air mixture."],
+    ["stroke", "Takt; Hub", "One movement of the piston (intake, compression, power, exhaust)."],
+    ["valve", "Ventil", "Opens and closes to let gases in or out of the cylinder."]
+  ]},
+  jobs: { name: B("Job applications", "Bewerbung"), w: [
+    ["cover letter (UK: covering letter)", "Anschreiben", "A one-page letter that accompanies your CV."],
+    ["CV (US: résumé)", "Lebenslauf", "A document that lists your education, experience and skills."],
+    ["likability", "Sympathie", "Being pleasant; often more important to employers than skill level."],
+    ["to customise an application", "eine Bewerbung anpassen", "To adapt it to one specific company and job."],
+    ["vague claims", "vage Behauptungen", "Statements without examples, e.g. 'I have excellent skills'."],
+    ["to proofread", "Korrektur lesen", "To read a text carefully to find mistakes."],
+    ["interpersonal skills", "zwischenmenschliche Fähigkeiten", "The ability to relate to and deal with other people."],
+    ["team player", "Teamplayer", "Someone who works well with others."],
+    ["to negotiate", "verhandeln", "To discuss something to reach an agreement."],
+    ["internship", "Praktikum", "A period of work to gain experience, often as a student."],
+    ["entry-level position", "Einstiegsposition", "A job for people at the start of their career."],
+    ["work experience", "Berufserfahrung", "Practical experience gained in a job."]
+  ]}
+};
+let deck = { set: "sust", order: [], pos: 0, dir: "en" };
+const known = (() => { try { return JSON.parse(localStorage.getItem("engDeckKnown") || "{}"); } catch (e) { return {}; } })();
+const saveKnown = () => { try { localStorage.setItem("engDeckKnown", JSON.stringify(known)); } catch (e) {} };
+$("#deckFilters").innerHTML = Object.entries(SETS).map(([k, s]) => `<button data-set="${k}" aria-pressed="${k === deck.set}">${s.name} <span class="muted">${s.w.length}</span></button>`).join("");
+$$("#deckFilters button").forEach(b => b.onclick = () => { deck.set = b.dataset.set; $$("#deckFilters button").forEach(x => x.setAttribute("aria-pressed", x === b)); startDeck(); });
+function startDeck() {
+  const w = SETS[deck.set].w, ks = known[deck.set] || [];
+  deck.order = shuffle(w.map((_, i) => i).filter(i => !ks.includes(i)));
+  if (!deck.order.length) deck.order = shuffle(w.map((_, i) => i));
+  deck.pos = 0; showCard(); sideList();
+}
+function showCard() {
+  const w = SETS[deck.set].w, i = deck.order[deck.pos % deck.order.length], [en, de, d] = w[i];
+  $("#card").classList.remove("flipped");
+  setTimeout(() => {
+    const src = SETS[deck.set].name;
+    $("#cSrc").innerHTML = src; $("#cSrc2").innerHTML = src;
+    const tr = esc(de) + NA(en);
+    if (deck.dir === "en") { $("#cEn").textContent = en; $("#cDe").innerHTML = tr; }
+    else { $("#cEn").innerHTML = tr; $("#cDe").textContent = en; }
+    $("#cDef").textContent = d;
+  }, 180);
+  $("#dCount").innerHTML = `${B("Card", "Karte")} ${deck.pos % deck.order.length + 1} / ${deck.order.length}`;
+}
+function sideList() {
+  const w = SETS[deck.set].w, ks = known[deck.set] || [];
+  $("#dMeter").style.width = Math.round(ks.length / w.length * 100) + "%";
+  $("#dMeterTxt").innerHTML = `${ks.length} / ${w.length} ${B("known", "gewusst")}`;
+  $("#dList").innerHTML = w.map(([en, de], i) => `<div class="${ks.includes(i) ? "known" : ""}"><span>${esc(en)}</span><span>${esc(de)}${NA(en)}</span></div>`).join("");
+}
+$("#card").onclick = () => { $("#card").classList.toggle("flipped"); sfx("flip"); };
+$("#dKnow").onclick = ev => {
+  const i = deck.order[deck.pos % deck.order.length]; known[deck.set] = known[deck.set] || [];
+  if (!known[deck.set].includes(i)) { known[deck.set].push(i); addPts(2, ev); } saveKnown();
+  deck.order.splice(deck.pos % deck.order.length, 1);
+  if (!deck.order.length) { sideList(); $("#cEn").innerHTML = B("Set complete!", "Set geschafft!"); $("#cDe").textContent = ""; $("#cDef").textContent = ""; $("#dCount").textContent = ""; sfx("ok"); return; }
+  showCard(); sideList();
+};
+$("#dAgain").onclick = () => { deck.pos++; showCard(); };
+$("#dDir").onclick = () => { deck.dir = deck.dir === "en" ? "de" : "en"; $("#dDir").innerHTML = deck.dir === "en" ? B("Switch to German → English", "Deutsch → Englisch abfragen") : B("Switch to English → German", "Englisch → Deutsch abfragen"); showCard(); };
+$("#dReset").onclick = () => { known[deck.set] = []; saveKnown(); startDeck(); };
+startDeck();
+
+/* Sustainable Future task 5 */
+choiceSet($("#sfGaps"), "#m-sf", [
+  { q: "Engineers can improve ____ by designing systems that use less power.", o: ["energy efficiency", "downtime", "sanitation"], a: 0 },
+  { q: "In a ____ economy, products are repaired, reused or recycled instead of simply thrown away.", o: ["circular", "linear", "low-carbon"], a: 0 },
+  { q: "Smart factories can reduce ____ by detecting technical problems early.", o: ["downtime", "infrastructure", "resource extraction"], a: 0 },
+  { q: "Fossil fuels release ____ when they are burned.", o: ["greenhouse gases", "predictive maintenance", "energy efficiency"], a: 0 },
+  { q: "Charging stations are an example of transport ____.", o: ["infrastructure", "sanitation", "environmental impact"], a: 0 },
+  { q: "Clean water and proper ____ are essential for public health.", o: ["sanitation", "downtime", "circular economy"], a: 0 }
+]);
+
+/* typed lists */
+const TYPE = {
+  et: [
+    ["Today we get most of our energy from {} .", "fossil fuels", "f _ _ _ _ _ f _ _ _ _"],
+    ["…this increases the {} which is causing the Earth to heat up rapidly.", "greenhouse effect", "g _ _ _ _ _ _ _ _ _ e _ _ _ _ _"],
+    ["…there is still some oil left, but {} is becoming increasingly expensive, unsafe and dangerous for the environment.", "extraction", "e _ _ _ _ _ _ _ _ _"],
+    ["To {} this trend, a massive shift in energy policy is essential.", "curb", "c _ _ _"],
+    ["When burned, plants only release the amount of CO₂ they absorbed during their growth, thus the {} is neutral.", "carbon balance", "c _ _ _ _ _ b _ _ _ _ _ _"]
+  ],
+  rc: [
+    ["connected to humans organized in communities", "societal"],
+    ["that can continue for a long time", "sustainable"],
+    ["together", "in conjunction|combined"],
+    ["capable of being done", "feasible"],
+    ["very important", "overarching"],
+    ["a definite course selected from among alternatives", "policy"],
+    ["the act of using energy, food or materials", "consumption"],
+    ["an extremely large quantity of things", "multitude"],
+    ["thought about very carefully", "deliberated"],
+    ["added in a way that improves something", "complemented|enhanced"],
+    ["willing to take risks", "audacious"]
+  ]
+};
+$("#etList").innerHTML = TYPE.et.map(([s, a, p], i) => `<div class="row"><span class="n">${i + 1}</span><div>${esc(s).replace("{}", `<input data-set="et" data-i="${i}" autocomplete="off" spellcheck="false" aria-label="Word ${i + 1}" style="width:${Math.max(8, a.length + 2)}ch">`)}<span class="pattern">${p}</span></div></div>`).join("");
+$("#rcList").innerHTML = TYPE.rc.map(([d, a], i) => `<div class="row"><span class="n">${"abcdefghijk"[i]}</span><div><input data-set="rc" data-i="${i}" autocomplete="off" spellcheck="false" aria-label="Word ${"abcdefghijk"[i]}"> <span class="muted">= ${esc(d)}</span></div></div>`).join("");
+const typed = new Set();
+function checkTyped(set, ev) {
+  let right = 0, gained = 0;
+  $$(`input[data-set="${set}"]`).forEach(inp => {
+    if (inp.classList.contains("shown")) return;
+    const i = +inp.dataset.i, ans = TYPE[set][i][1].split("|");
+    if (!inp.value.trim()) { inp.classList.remove("no"); return; }
+    const ok = ans.some(a => norm(a) === norm(inp.value));
+    inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok);
+    if (ok) { right++; inp.readOnly = true; const id = set + i; if (!typed.has(id)) { typed.add(id); gained += 5; } }
+  });
+  addPts(gained, ev); sfx(right ? "ok" : "no");
+  $(`#${set}Score`).innerHTML = `${right} / ${TYPE[set].length} ${B("correct", "richtig")}`;
+}
+$$("[data-check]").forEach(b => b.onclick = ev => checkTyped(b.dataset.check, ev));
+$$("[data-show]").forEach(b => b.onclick = () => $$(`input[data-set="${b.dataset.show}"]`).forEach(inp => { if (!inp.classList.contains("ok")) { inp.value = TYPE[b.dataset.show][+inp.dataset.i][1].split("|")[0]; inp.classList.remove("no"); inp.classList.add("shown"); inp.readOnly = true; } }));
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.set) checkTyped(e.target.dataset.set, e); });
+
+/* ============ 5 WRITING ============ */
+const WB = [["entry-level position", "Einstiegsstelle"], ["work experience", "Berufserfahrung"], ["internship", "Praktikum"], ["working student", "Werkstudent"], ["graduate", "Absolvent"], ["fierce competition", "harte Konkurrenz"], ["structural change", "Strukturwandel"], ["job cuts", "Stellenabbau"], ["skills gap", "Qualifikationslücke"], ["shortage of skilled workers", "Fachkräftemangel"], ["digitalisation", "Digitalisierung"], ["lifelong learning", "lebenslanges Lernen"], ["further training", "Weiterbildung"], ["soft skills", "Soft Skills"], ["fixed-term contract", "befristeter Vertrag"], ["to relocate", "umziehen (für den Job)"], ["overqualified", "überqualifiziert"], ["networking", "Netzwerken"], ["applicant tracking system", "Bewerbermanagementsystem"], ["career prospects", "Karriereaussichten"]];
+$("#wbank").innerHTML = WB.map(([en, de]) => `<span>${esc(en)}<i>${esc(de)}</i>${NA(en)}</span>`).join("");
+const PH = [
+  [B("Introducing the topic", "Thema einleiten"), ["Nowadays, …", "It is often said that …", "In recent years, …"]],
+  [B("Listing points", "Punkte aufzählen"), ["First of all, …", "Secondly, …", "Furthermore, / In addition, …", "Finally, …"]],
+  [B("Contrasting", "Gegenüberstellen"), ["However, …", "On the other hand, …", "Although …", "At the same time, …"]],
+  [B("Cause and effect", "Ursache und Wirkung"), ["As a result, …", "Therefore, …", "This leads to …", "… due to …"]],
+  [B("Giving examples", "Beispiele geben"), ["For example, …", "… such as …", "For instance, …"]],
+  [B("Concluding", "Abschließen"), ["In conclusion, …", "To sum up, …", "All in all, …", "In my opinion, …"]]
+];
+$("#phrases").innerHTML = PH.map(([h, l]) => `<div class="grp"><h4>${h}</h4><ul>${l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+const LINKERS = ["nowadays", "first of all", "firstly", "secondly", "thirdly", "furthermore", "in addition", "moreover", "finally", "however", "on the other hand", "although", "at the same time", "as a result", "therefore", "this leads to", "due to", "for example", "for instance", "such as", "in conclusion", "to sum up", "all in all", "in my opinion", "because"];
+const essay = $("#essay");
+try { essay.value = localStorage.getItem("engEssay") || ""; } catch (e) {}
+function stats() {
+  const t = essay.value.trim(), words = t ? t.split(/\s+/).length : 0;
+  const paras = t ? t.split(/\n\s*\n/).filter(p => p.trim()).length : 0;
+  const low = " " + t.toLowerCase().replace(/[’]/g, "'") + " ";
+  const used = LINKERS.filter(l => low.includes(" " + l + " ") || low.includes(" " + l + ",") || low.includes("\n" + l));
+  $("#wstats").innerHTML = `<span><b>${words}</b> ${B("words", "Wörter")}</span><span><b>${paras}</b> ${B("paragraphs", "Absätze")}</span><span><b>${used.length}</b> ${B("linking words", "Bindewörter")}</span>`;
+  try { localStorage.setItem("engEssay", essay.value); } catch (e) {}
+  return { t, words, paras, used, low };
+}
+essay.addEventListener("input", stats); stats();
+const li = (ok, h) => `<li><span class="mk ${ok === true ? "y" : ok === false ? "n" : "i"}">${ok === true ? "✓" : ok === false ? "✕" : "i"}</span><span>${h}</span></li>`;
+$("#essayCheck").onclick = ev => {
+  const s = stats(); let out = "";
+  if (!s.words) { $("#essayRes").innerHTML = li(false, B("Write your text in the box first.", "Schreib zuerst deinen Text in das Feld.")); return; }
+  out += li(s.words >= 180 && s.words <= 300, B(`Length: ${s.words} words (aim for about 200–250).`, `Länge: ${s.words} Wörter (Ziel: etwa 200–250).`, `الطول: ${s.words} كلمة (الهدف حوالي 200–250).`));
+  out += li(s.paras >= 4, B(`${s.paras} paragraphs. Use at least four: introduction, difficulties, solutions, conclusion. Leave an empty line between paragraphs.`, `${s.paras} Absätze. Nutze mindestens vier: Einleitung, Schwierigkeiten, Lösungen, Schluss. Lass zwischen Absätzen eine Leerzeile.`, `عدد الفقرات: ${s.paras}. استخدم أربع فقرات على الأقل: مقدمة، صعوبات، حلول، خاتمة. اترك سطرًا فارغًا بين الفقرات.`));
+  out += li(s.used.length >= 5, B(`${s.used.length} linking words${s.used.length ? ": " + s.used.slice(0, 8).join(", ") : ""}. Try to use at least five.`, `${s.used.length} Bindewörter${s.used.length ? ": " + s.used.slice(0, 8).join(", ") : ""}. Versuche mindestens fünf zu verwenden.`, `عدد أدوات الربط: ${s.used.length}${s.used.length ? " (<span dir=\"ltr\">" + s.used.slice(0, 8).join(", ") + "</span>)" : ""}. حاول استخدام خمس على الأقل.`));
+  const cont = /\b(is|are|am)\s+(\w+\s+)?\w{2,}ing\b/.test(s.low);
+  out += li(cont, cont ? B("You describe a trend with the Present Continuous. Good.", "Du beschreibst einen Trend mit dem Present Continuous. Gut.") : B("Describe at least one current trend with the Present Continuous, e.g. “the industry is changing”.", "Beschreibe mindestens einen aktuellen Trend mit dem Present Continuous, z. B. „the industry is changing“."));
+  const sol = /\b(should|need to|have to|can|could|it is important to)\b/.test(s.low);
+  out += li(sol, sol ? B("You suggest solutions.", "Du schlägst Lösungen vor.") : B("Add solutions with should, need to or can.", "Ergänze Lösungen mit should, need to oder can."));
+  const voc = WB.filter(([en]) => s.low.includes(en.toLowerCase().replace(/^to /, ""))).length;
+  out += li(voc >= 3 ? true : null, B(`${voc} terms from the word bank.`, `${voc} Begriffe aus dem Wortschatz.`, `${voc} مصطلحات من بنك الكلمات.`));
+  if (/\b(he|she|it|the market|the industry|the company)\s+(need|want|require|look|offer)\b/.test(s.low)) out += li(false, B("Check the third-person -s: “the industry needs”, “the company wants”.", "Prüfe das -s in der 3. Person: „the industry needs“, „the company wants“."));
+  $("#essayRes").innerHTML = out;
+  if (s.words >= 150) addPts(10, ev);
+  sfx("ok");
+};
+$("#essayModel").onclick = () => { const m = $("#modelBox"); m.style.display = m.style.display === "none" ? "block" : "none"; if (m.style.display === "block") m.scrollIntoView({ behavior: "smooth", block: "start" }); };
+})();
+</script>
+</body>
+</html>

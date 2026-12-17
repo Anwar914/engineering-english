@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering English: Present Simple vs. Present Continuous</title>
+<link href="assets/fonts.css" rel="stylesheet">
+<link href="assets/style.css" rel="stylesheet">
+<script src="assets/ar.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#hero">
+      <svg class="mark" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="var(--simple)" stroke-width="1.5"/><path d="M13 1.5a11.5 11.5 0 0 1 0 23" fill="none" stroke="var(--cont)" stroke-width="1.5"/><circle cx="13" cy="13" r="3" fill="var(--text)"/></svg>
+      <span class="txt">Engineering English</span>
+    </a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#lesson"><span class="en">Grammar</span><span class="de">Grammatik</span></a>
+      <a href="#practice"><span class="en">Practice</span><span class="de">Übungen</span></a>
+      <a href="#bonus">Bonus</a>
+      <a href="#recall"><span class="en">Writing</span><span class="de">Schreiben</span></a>
+      <a href="exam.html" class="navcta"><span class="en">Exam prep</span><span class="de">Prüfungstraining</span></a>
+    </nav>
+    <div class="hud">
+      <div class="xp" id="xpBox"><span id="xp">0</span><small>XP</small><span class="streak" id="streak"></span></div>
+      <div class="progress">
+        <div class="lbl"><span><span class="en">Progress</span><span class="de">Fortschritt</span></span><span id="pct">0%</span></div>
+        <div class="bar"><div class="fill" id="pfill"></div></div>
+      </div>
+      <button class="iconbtn" id="soundBtn" aria-label="Sound on or off"></button>
+      <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark theme"></button>
+      <div class="langsw" role="group" aria-label="Explanation language">
+        <button id="lang-en" aria-pressed="true">EN</button>
+        <button id="lang-de" aria-pressed="false">DE</button>
+        <button id="lang-ar" aria-pressed="false" lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 1 · HERO ================= -->
+<section id="hero" class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="course">Engineering English</div>
+        <h1><span class="t-s">Present Simple</span> vs. <span class="t-c">Present Continuous</span></h1>
+      </div>
+      <p class="lead">
+        <span class="en">Cars, electric vehicles, trains, safety tools and clean energy. The datasheet tells you what is always true. The live sensor tells you what is happening right now. Switch between them and watch the verbs change.</span>
+        <span class="de">Autos, E-Fahrzeuge, Züge, Sicherheitstechnik und saubere Energie. Das Datenblatt sagt, was immer gilt. Der Live-Sensor zeigt, was genau jetzt passiert. Wechsle zwischen beiden und beobachte, wie sich die Verben ändern.</span>
+      </p>
+    </div>
+
+    <div class="modebar">
+      <div class="modeswitch" role="group" aria-label="Tense mode">
+        <div class="knob"></div>
+        <button class="m-s" id="modeS" aria-pressed="true">
+          <b><span class="en">Datasheet</span><span class="de">Datenblatt</span></b>
+          <span>Present Simple</span>
+        </button>
+        <button class="m-c" id="modeC" aria-pressed="false">
+          <b><span class="en">Live sensor</span><span class="de">Live-Sensor</span></b>
+          <span>Present Continuous</span>
+        </button>
+      </div>
+      <div class="modehint"><span class="led"></span>
+        <span class="ms"><span class="en">Facts, rules and timetables that stay the same.</span><span class="de">Fakten, Regeln und Fahrpläne, die gleich bleiben.</span></span>
+        <span class="mc"><span class="en">Actions in progress, temporary situations, trends.</span><span class="de">Laufende Vorgänge, vorübergehende Situationen, Trends.</span></span>
+      </div>
+    </div>
+
+    <div class="showcase grid3">
+      <article class="card panel">
+        <figure class="shot">
+          <img data-img="ev" data-w="960" class="ph" fetchpriority="high">
+          <div class="callout hs" style="left:30%;top:36%"><i></i><span>DC fast charger</span></div>
+          <div class="hc" style="left:14px;top:14px"><div class="livechip"><i></i><span id="evTxt">SoC 20%</span></div></div>
+          <div class="chargebar hc"><div></div></div>
+        </figure>
+        <div class="readout"><span id="evL">Capacity loss</span><b id="evR">≈ 2 %/yr</b></div>
+        <div class="sentences">
+          <p class="ms">Lithium-ion batteries <span class="s-ink">lose</span> capacity slowly over many years.</p>
+          <div class="ms"><span class="tag s"><span class="en">Permanent fact</span><span class="de">Dauerhafter Fakt</span></span></div>
+          <p class="mc">The battery <span class="c-ink">is charging</span> at 150 kW right now, so the charge level <span class="c-ink">is rising</span> fast.</p>
+          <div class="mc"><span class="tag c"><span class="en">Action in progress</span><span class="de">Laufender Vorgang</span></span></div>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <figure class="shot">
+          <img data-img="cnc" data-w="960" class="ph">
+          <div class="callout hs" style="left:38%;top:42%"><i></i><span>Guard door · interlocked</span></div>
+          <div class="beacon hc"></div>
+          <div class="hc" style="left:14px;bottom:14px;display:flex;align-items:center;gap:10px">
+            <svg class="gauge" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="rgba(28,20,12,.6)" stroke="rgba(255,255,255,.25)" stroke-width="3"/><circle class="ring" cx="29" cy="29" r="24" fill="none" stroke="#e9a55a" stroke-width="3" stroke-linecap="round" stroke-dasharray="38 113"/></svg>
+            <div class="livechip"><i></i><span id="cncTxt">Spindle rotating</span></div>
+          </div>
+        </figure>
+        <div class="readout"><span id="cncL">E-stop response</span><b id="cncR">&lt; 0.5 s</b></div>
+        <div class="sentences">
+          <p class="ms">Emergency stop buttons <span class="s-ink">cut</span> power immediately.</p>
+          <div class="ms"><span class="tag s"><span class="en">Standard safety rule</span><span class="de">Allgemeine Sicherheitsregel</span></span></div>
+          <p class="mc">Wait! The spindle <span class="c-ink">is still rotating</span>, so do not open the guard door!</p>
+          <div class="mc"><span class="tag c"><span class="en">Happening right now</span><span class="de">Genau jetzt</span></span></div>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <figure class="shot">
+          <img data-img="ice" data-w="960" class="ph">
+          <img data-img="windsolar" data-w="960" class="ph alt">
+          <div class="callout hs" style="left:46%;top:58%"><i></i><span>ICE 4 · dep. 08:15</span></div>
+          <div class="hc" style="left:14px;top:14px"><div class="livechip"><i></i><span id="solTxt">PV 45%</span></div></div>
+          <div class="track hc"></div>
+        </figure>
+        <div class="readout"><span id="trL">ICE dep. · cut-in speed</span><b id="trR">08:15 · 3 m/s</b></div>
+        <div class="sentences">
+          <p class="ms">The ICE train <span class="s-ink">leaves</span> at 08:15 every morning. Wind turbines <span class="s-ink">generate</span> power above 3 m/s.</p>
+          <div class="ms"><span class="tag s"><span class="en">Timetable &amp; physical law</span><span class="de">Fahrplan &amp; Naturgesetz</span></span></div>
+          <p class="mc">Trains <span class="c-ink">are running</span> on a diversion this month. Solar panels <span class="c-ink">are supplying</span> 45% of factory power right now.</p>
+          <div class="mc"><span class="tag c"><span class="en">Temporary situation &amp; live output</span><span class="de">Vorübergehende Situation &amp; Live-Leistung</span></span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · LESSON ================= -->
+<section id="lesson">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">2</div>
+      <div>
+        <h2><span class="en">The grammar, step by step</span><span class="de">Die Grammatik, Schritt für Schritt</span></h2>
+        <p><span class="en">Form, usage and a decision checklist. Try to recall each rule before you open it.</span><span class="de">Bildung, Verwendung und eine Entscheidungs-Checkliste. Versuche jede Regel zu erinnern, bevor du sie öffnest.</span></p>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="t1"><span class="n">i</span><span class="en">How to form them</span><span class="de">Bildung</span></button>
+      <button role="tab" aria-selected="false" data-tab="t2"><span class="n">ii</span><span class="en">When to use each tense</span><span class="de">Verwendung</span></button>
+      <button role="tab" aria-selected="false" data-tab="t3"><span class="n">iii</span><span class="en">Decision checklist</span><span class="de">Entscheidungshilfe</span></button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tabpanel active" id="t1" role="tabpanel">
+      <div class="grid2">
+        <div class="formcol s">
+          <h3>Present Simple</h3>
+          <div class="frow">
+            <div class="lab"><span class="en">Positive</span><span class="de">Aussage</span></div>
+            <div class="formula"><span>subject</span><span class="op">+</span><span class="k-s">base verb</span><span class="k-s">+ -s/-es (he/she/it)</span></div>
+            <div class="ex">The sensor <span class="s-ink">sends</span> a signal.</div>
+          </div>
+          <div class="frow">
+            <div class="lab"><span class="en">Negative</span><span class="de">Verneinung</span></div>
+            <div class="formula"><span>subject</span><span class="op">+</span><span class="k-s">don't / doesn't</span><span class="op">+</span><span class="k-s">base verb</span></div>
+            <div class="ex">The valve <span class="s-ink">doesn't open</span> automatically.</div>
+          </div>
+          <div class="frow">
+            <div class="lab"><span class="en">Question</span><span class="de">Frage</span></div>
+            <div class="formula"><span class="k-s">Do / Does</span><span class="op">+</span><span>subject</span><span class="op">+</span><span class="k-s">base verb?</span></div>
+            <div class="ex"><span class="s-ink">Does</span> the battery <span class="s-ink">charge</span> fast?</div>
+          </div>
+        </div>
+        <div class="formcol c">
+          <h3>Present Continuous</h3>
+          <div class="frow">
+            <div class="lab"><span class="en">Positive</span><span class="de">Aussage</span></div>
+            <div class="formula"><span>subject</span><span class="op">+</span><span class="k-c">am / is / are</span><span class="op">+</span><span class="k-c">verb-ing</span></div>
+            <div class="ex">I <span class="c-ink">am checking</span> the pressure right now.</div>
+          </div>
+          <div class="frow">
+            <div class="lab"><span class="en">Negative</span><span class="de">Verneinung</span></div>
+            <div class="formula"><span>subject</span><span class="op">+</span><span class="k-c">'m not / isn't / aren't</span><span class="op">+</span><span class="k-c">verb-ing</span></div>
+            <div class="ex">The machine <span class="c-ink">isn't running</span> at the moment.</div>
+          </div>
+          <div class="frow">
+            <div class="lab"><span class="en">Question</span><span class="de">Frage</span></div>
+            <div class="formula"><span class="k-c">Am / Is / Are</span><span class="op">+</span><span>subject</span><span class="op">+</span><span class="k-c">verb-ing?</span></div>
+            <div class="ex"><span class="c-ink">Are</span> you <span class="c-ink">testing</span> the brake system this week?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2 spell">
+        <details class="drawer s">
+          <summary><span class="bar"></span><span class="t"><span class="en">Spelling: -s, -es, -ies</span><span class="de">Schreibung: -s, -es, -ies</span></span><span class="r"><span class="en">Recall first</span><span class="de">Erst erinnern</span> <svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+          <div class="body small">
+            <ul>
+              <li><span class="en">Most verbs add <b>-s</b>:</span><span class="de">Die meisten Verben bekommen <b>-s</b>:</span> check<span class="hl-s">s</span>, run<span class="hl-s">s</span></li>
+              <li><span class="en">After -s, -sh, -ch, -x, -o add <b>-es</b>:</span><span class="de">Nach -s, -sh, -ch, -x, -o kommt <b>-es</b>:</span> fix<span class="hl-s">es</span>, push<span class="hl-s">es</span>, go<span class="hl-s">es</span></li>
+              <li><span class="en">Consonant + y becomes <b>-ies</b>:</span><span class="de">Konsonant + y wird zu <b>-ies</b>:</span> carr<span class="hl-s">ies</span> <span class="muted">(<span class="en">but</span><span class="de">aber</span> play<span class="hl-s">s</span>)</span></li>
+              <li><span class="en">Irregular:</span><span class="de">Unregelmäßig:</span> have → <span class="hl-s">has</span></li>
+            </ul>
+          </div>
+        </details>
+        <details class="drawer c">
+          <summary><span class="bar"></span><span class="t"><span class="en">Spelling: -ing forms</span><span class="de">Schreibung: -ing-Formen</span></span><span class="r"><span class="en">Recall first</span><span class="de">Erst erinnern</span> <svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></summary>
+          <div class="body small">
+            <ul>
+              <li><span class="en">Silent -e drops:</span><span class="de">Stummes -e fällt weg:</span> charge → charg<span class="hl-c">ing</span>, rotate → rotat<span class="hl-c">ing</span></li>
+              <li><span class="en">Short vowel + one consonant, double it:</span><span class="de">Kurzer Vokal + ein Konsonant, verdoppeln:</span> run → ru<span class="hl-c">nning</span>, stop → sto<span class="hl-c">pping</span></li>
+              <li><span class="en">-ie becomes -ying:</span><span class="de">-ie wird zu -ying:</span> lie → l<span class="hl-c">ying</span></li>
+              <li><span class="en">Everything else adds -ing:</span><span class="de">Alles andere bekommt -ing:</span> test<span class="hl-c">ing</span>, monitor<span class="hl-c">ing</span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="panel pad conj">
+        <h3><span class="en">Build the forms yourself</span><span class="de">Bilde die Formen selbst</span></h3>
+        <p class="muted small" style="margin:0"><span class="en">Choose a subject and a verb. The underlined letters show what changes.</span><span class="de">Wähle Subjekt und Verb. Die unterstrichenen Buchstaben zeigen, was sich ändert.</span></p>
+        <div class="ctrls">
+          <select id="cSubj" aria-label="Subject"></select>
+          <select id="cVerb" aria-label="Verb"></select>
+          <button class="btn" id="cRand"><span class="en">Try a random one</span><span class="de">Zufällig wählen</span></button>
+        </div>
+        <div class="conjout">
+          <div class="box s"><h4>Present Simple</h4><div id="cOutS"></div></div>
+          <div class="box c"><h4>Present Continuous</h4><div id="cOutC"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tabpanel" id="t2" role="tabpanel">
+      <div class="grid2">
+        <div>
+          <div class="usehead s">Present Simple</div>
+          <div class="usesub"><span class="en">The fixed compass: default mode</span><span class="de">Der feste Kompass: Standardmodus</span></div>
+          <div id="useS"></div>
+        </div>
+        <div>
+          <div class="usehead c">Present Continuous</div>
+          <div class="usesub"><span class="en">The live camera: zoom mode</span><span class="de">Die Live-Kamera: Zoom-Modus</span></div>
+          <div id="useC"></div>
+        </div>
+      </div>
+
+      <div class="panel pad sorter" style="margin-top:26px">
+        <h3><span class="en">Sort the signal words</span><span class="de">Sortiere die Signalwörter</span></h3>
+        <p class="muted small" style="margin:0"><span class="en">Drag each word into a box, or tap a word and then tap a box.</span><span class="de">Ziehe jedes Wort in einen Kasten, oder tippe erst auf ein Wort und dann auf einen Kasten.</span></p>
+        <div class="pool" id="pool"></div>
+        <div class="buckets">
+          <div class="bucket s" data-b="s"><h4>Present Simple</h4></div>
+          <div class="bucket c" data-b="c"><h4>Present Continuous</h4></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tabpanel" id="t3" role="tabpanel">
+      <div class="grid2">
+        <div class="panel pad">
+          <h3 class="serif"><span class="en">Three questions, in this order</span><span class="de">Drei Fragen, in dieser Reihenfolge</span></h3>
+          <p class="muted small"><span class="en">Answer each one in your head, then reveal the result.</span><span class="de">Beantworte jede im Kopf und decke dann das Ergebnis auf.</span></p>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <div class="q"><span class="en">Is it a stative verb?</span><span class="de">Ist es ein Zustandsverb?</span></div>
+                <div class="signals"><span>know</span><span>need</span><span>want</span><span>like</span><span>believe</span><span>own</span><span>seem</span><span>contain</span></div>
+                <div class="reveal"><button class="rbtn"><span class="en">If yes, which tense?</span><span class="de">Wenn ja, welche Zeit?</span></button><span class="res tag s"><span class="en">Yes: Present Simple</span><span class="de">Ja: Present Simple</span></span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <div class="q"><span class="en">Is it a fixed timetable or schedule?</span><span class="de">Ist es ein fester Fahr- oder Zeitplan?</span></div>
+                <div class="muted small" style="font-family:var(--serif);font-size:16.5px">The train leaves at 4:00. The shift starts at 7:00 AM.</div>
+                <div class="reveal"><button class="rbtn"><span class="en">If yes, which tense?</span><span class="de">Wenn ja, welche Zeit?</span></button><span class="res tag s"><span class="en">Yes: Present Simple</span><span class="de">Ja: Present Simple</span></span></div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <div class="q"><span class="en">Is it happening right now, changing, or a temporary situation or personal plan?</span><span class="de">Passiert es genau jetzt, verändert es sich, oder ist es eine vorübergehende Situation oder ein persönlicher Plan?</span></div>
+                <div class="reveal"><button class="rbtn"><span class="en">Yes or no, which tense?</span><span class="de">Ja oder nein, welche Zeit?</span></button><span class="res tag c"><span class="en">Yes: Present Continuous</span><span class="de">Ja: Present Continuous</span></span><span class="res tag s"><span class="en">No: Present Simple</span><span class="de">Nein: Present Simple</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel pad">
+          <h3 class="serif"><span class="en">Why stative verbs are tricky</span><span class="de">Warum Zustandsverben knifflig sind</span></h3>
+          <p class="small"><span class="en">Stative verbs describe states (thoughts, feelings, possession, senses), not actions. They normally don't take -ing, even when we mean "right now": <i>We <span class="s-ink">need</span> a torque wrench now</i>, not <s>We are needing</s>.</span><span class="de">Zustandsverben beschreiben Zustände (Gedanken, Gefühle, Besitz, Sinne), keine Handlungen. Sie stehen normalerweise nicht in der -ing-Form, auch wenn wir „gerade jetzt“ meinen: <i>We <span class="s-ink">need</span> a torque wrench now</i>, nicht <s>We are needing</s>.</span></p>
+          <p class="small"><span class="en">Some verbs have two meanings: a state (Simple) and an action (Continuous). Flip the cards below to compare them.</span><span class="de">Manche Verben haben zwei Bedeutungen: einen Zustand (Simple) und eine Handlung (Continuous). Dreh die Karten unten um und vergleiche.</span></p>
+          <div class="signals"><span>have</span><span>think</span><span>see</span><span>look</span><span>taste</span><span>feel</span><span>weigh</span></div>
+        </div>
+      </div>
+      <div class="flipgrid" id="flipgrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · PRACTICE ================= -->
+<section id="practice">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">3</div>
+      <div>
+        <h2><span class="en">Practice on the shop floor</span><span class="de">Üben in der Werkhalle</span></h2>
+        <p><span class="en">Every correct first answer earns 10 XP, and every answer shows the rule behind it.</span><span class="de">Jede richtige erste Antwort bringt 10 XP, und zu jeder Antwort siehst du die Regel dahinter.</span></p>
+      </div>
+    </header>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l"><span class="en">Activity 1 of 3</span><span class="de">Übung 1 von 3</span></div><h3><span class="en">Shift handover at the test bench</span><span class="de">Schichtübergabe am Prüfstand</span></h3></div><div class="meta" id="m-a1">0 / 10</div></div>
+      <div class="act-body split">
+        <div class="dialogue" id="a1"></div>
+        <aside>
+          <figure class="photo tall"><div class="ph"><img data-img="bench" data-w="500" loading="lazy"></div>
+            <figcaption><span class="en">A test bench measures how a component performs under load.</span><span class="de">Ein Prüfstand misst, wie sich ein Bauteil unter Last verhält.</span></figcaption></figure>
+        </aside>
+      </div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l"><span class="en">Activity 2 of 3</span><span class="de">Übung 2 von 3</span></div><h3><span class="en">Find the error in the safety inspection log</span><span class="de">Finde den Fehler im Sicherheits-Prüfprotokoll</span></h3></div><div class="meta" id="m-a2">0 / 4</div></div>
+      <div class="act-body split">
+        <div>
+          <p class="muted small" style="margin-top:0"><span class="en">Each log line contains one wrong verb form. Click the wrong word to correct it.</span><span class="de">Jede Protokollzeile enthält eine falsche Verbform. Klicke auf das falsche Wort, um es zu korrigieren.</span></p>
+          <div class="log" id="a2"></div>
+        </div>
+        <aside>
+          <figure class="photo"><div class="ph"><img data-img="estop" data-w="500" loading="lazy"></div>
+            <figcaption><span class="en">Emergency stop button on a CNC machine.</span><span class="de">Not-Aus-Schalter an einer CNC-Maschine.</span></figcaption></figure>
+          <figure class="photo"><div class="ph"><img data-img="ext" data-w="500" loading="lazy"></div>
+            <figcaption><span class="en">CO₂ and powder fire extinguishers.</span><span class="de">CO₂- und Pulver-Feuerlöscher.</span></figcaption></figure>
+        </aside>
+      </div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l"><span class="en">Activity 3 of 3</span><span class="de">Übung 3 von 3</span></div><h3><span class="en">Topic quiz: cars, EVs, trains and clean energy</span><span class="de">Themen-Quiz: Autos, E-Autos, Züge und saubere Energie</span></h3></div><div class="meta" id="m-a3">0 / 6</div></div>
+      <div class="act-body"><div class="qcards" id="a3"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · BONUS ================= -->
+<section id="bonus">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">4</div>
+      <div>
+        <h2><span class="en">Bonus: everyday English</span><span class="de">Bonus: Alltagsenglisch</span></h2>
+        <p><span class="en">The same rules work outside the workshop.</span><span class="de">Die gleichen Regeln gelten auch außerhalb der Werkstatt.</span></p>
+      </div>
+    </header>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l">Bonus A</div><h3><span class="en">Everyday contrast dialogues</span><span class="de">Kontrast-Dialoge aus dem Alltag</span></h3></div><div class="meta" id="m-bA">0 / 12</div></div>
+      <div class="act-body"><div class="qcards" id="bA"></div></div>
+    </div>
+
+    <div class="panel activity">
+      <div class="act-head"><div><div class="step-l">Bonus B</div><h3><span class="en">Reading: Rainforests and climate change</span><span class="de">Lesetext: Rainforests and climate change</span></h3></div><div class="meta" id="m-bB">0 / 20</div></div>
+      <div class="act-body">
+        <div class="figpair">
+          <figure class="photo"><div class="ph"><img data-img="rain" data-w="960" loading="lazy"></div><figcaption><span class="en">Rainforest treetops near Tena, Ecuador.</span><span class="de">Baumkronen im Regenwald bei Tena, Ecuador.</span></figcaption></figure>
+          <figure class="photo"><div class="ph"><img data-img="defor" data-w="960" loading="lazy"></div><figcaption><span class="en">Cleared forest in Rondônia, Brazil, August 2020.</span><span class="de">Gerodeter Wald in Rondônia, Brasilien, August 2020.</span></figcaption></figure>
+        </div>
+        <p class="muted small" style="margin-top:0"><span class="en">Type the correct form of the verb in brackets. Press ? for a hint, or Enter to check.</span><span class="de">Schreibe die richtige Form des Verbs in Klammern. Drücke ? für einen Tipp oder Enter zum Prüfen.</span></p>
+        <div class="reading" id="bB"></div>
+        <div class="rbar">
+          <button class="btn primary" id="bBcheck"><span class="en">Check answers</span><span class="de">Antworten prüfen</span></button>
+          <button class="btn" id="bBshow"><span class="en">Show the remaining answers</span><span class="de">Restliche Lösungen zeigen</span></button>
+          <span class="score" id="bBscore"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 · RECALL ================= -->
+<section id="recall">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="secnum">5</div>
+      <div>
+        <h2><span class="en">Write your own sentences</span><span class="de">Schreib eigene Sätze</span></h2>
+        <p><span class="en">Producing a sentence is the best memory test. Write one of each, then check the structure.</span><span class="de">Einen eigenen Satz zu bilden, ist der beste Gedächtnistest. Schreibe je einen Satz und prüfe dann die Struktur.</span></p>
+      </div>
+    </header>
+    <div class="grid2 recall">
+      <div class="panel pad s">
+        <h3><span class="tag s">Present Simple</span><span><span class="en">A safety rule, a machine fact or a habit</span><span class="de">Eine Sicherheitsregel, ein Maschinenfakt oder eine Gewohnheit</span></span></h3>
+        <textarea id="rS" placeholder="The hydraulic press …" aria-label="Present Simple sentence"></textarea>
+        <ul class="checks" id="rSres"></ul>
+      </div>
+      <div class="panel pad c">
+        <h3><span class="tag c">Present Continuous</span><span><span class="en">An action happening now or a current trend</span><span class="de">Eine Handlung, die gerade passiert, oder ein aktueller Trend</span></span></h3>
+        <textarea id="rC" placeholder="Right now, the robot arm …" aria-label="Present Continuous sentence"></textarea>
+        <ul class="checks" id="rCres"></ul>
+      </div>
+    </div>
+    <div class="rbar" style="margin-top:18px">
+      <button class="btn primary" id="rCheck"><span class="en">Check my structure</span><span class="de">Struktur prüfen</span></button>
+    </div>
+    <div class="examples panel pad" id="rEx">
+      <h3 class="serif"><span class="en">Example answers</span><span class="de">Musterlösungen</span></h3>
+      <div class="exrow"><span class="tag s">Simple</span><br>Machine operators always <span class="s-ink">wear</span> ear protection near the press.<div class="de-t">Maschinenbediener tragen in der Nähe der Presse immer Gehörschutz.</div><div class="de-t nar" dir="rtl">يرتدي مشغّلو الآلات دائمًا واقيات الأذن بالقرب من المكبس.</div></div>
+      <div class="exrow"><span class="tag s">Simple</span><br>An electric motor <span class="s-ink">converts</span> electrical energy into mechanical energy.<div class="de-t">Ein Elektromotor wandelt elektrische Energie in mechanische Energie um.</div><div class="de-t nar" dir="rtl">يحوّل المحرك الكهربائي الطاقة الكهربائية إلى طاقة ميكانيكية.</div></div>
+      <div class="exrow"><span class="tag c">Continuous</span><br>The technician <span class="c-ink">is calibrating</span> the torque sensor right now.<div class="de-t">Der Techniker kalibriert gerade den Drehmomentsensor.</div><div class="de-t nar" dir="rtl">يقوم الفني الآن بمعايرة حساس عزم الدوران.</div></div>
+      <div class="exrow"><span class="tag c">Continuous</span><br>More and more cities <span class="c-ink">are installing</span> fast chargers for electric buses.<div class="de-t">Immer mehr Städte installieren Schnellladestationen für Elektrobusse.</div><div class="de-t nar" dir="rtl">تقوم مدن أكثر فأكثر بتركيب محطات شحن سريع للحافلات الكهربائية.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Engineering English: Present Simple vs. Present Continuous</span>
+      <a class="btn primary" href="exam.html" style="text-decoration:none"><span class="en">Exam prep: tools, PPE, Cradle to Cradle, job market →</span><span class="de">Prüfungstraining: Werkzeuge, PSA, Cradle to Cradle, Arbeitsmarkt →</span></a>
+      <button class="btn" id="resetBtn"><span class="en">Reset all progress</span><span class="de">Gesamten Fortschritt zurücksetzen</span></button>
+    </div>
+    <h4><span class="en">Photo credits (Wikimedia Commons)</span><span class="de">Bildnachweise (Wikimedia Commons)</span></h4>
+    <ul class="credits" id="credits"></ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const B = (en, de) => `<span class="en">${en}</span><span class="de">${de}</span>`;
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+/* ============ PHOTOS (real, freely licensed, Wikimedia Commons) ============ */
+const IMG = {
+  ev:        { p:"2/2c/Electric_vehicle_charging_station_%2C_Wiesbaden_%28LRM_20250711_194123%29.jpg", by:"Matti Blume", lic:"CC BY-SA 4.0", t:"Electric vehicle charging station, Wiesbaden", alt:"An electric SUV plugged into a DC fast-charging station" },
+  cnc:       { p:"4/41/Milling_machines_in_the_Xcentric_Ripper_Int._factory.jpg", by:"Ana 2016", lic:"CC BY-SA 4.0", t:"Milling machines in a factory", alt:"A row of enclosed CNC machining centres in a factory hall" },
+  ice:       { p:"a/a3/Fulda_Bahnhof_DBAG_Class_412-20230716-RM-162420.jpg", by:"Ermell", lic:"CC BY-SA 4.0", t:"ICE 4 (DB Class 412) at Fulda", alt:"A white ICE 4 high-speed train passing a station" },
+  windsolar: { p:"2/23/Lisberg_Burg_Windr%C3%A4der_Solar_power_PC313027.jpg", by:"Ermell", lic:"CC BY-SA 4.0", t:"Wind turbines and solar power, Lisberg", alt:"Wind turbines on a hill with solar panels on the roofs below" },
+  battery:   { p:"e/ea/Lithium-Ion_Battery_for_BMW_i3_-_Battery_Pack.JPG", by:"RudolfSimon", lic:"CC BY-SA 3.0", t:"Lithium-ion battery pack of a BMW i3", alt:"An open lithium-ion battery pack showing its modules" },
+  engine:    { p:"c/cf/Viertaktmotor01.jpg", by:"Piero (Dutch Wikipedia)", lic:"Public domain", t:"Four-stroke engine, cutaway", alt:"A cutaway four-stroke engine showing pistons and valves" },
+  wind:      { p:"6/6f/Wind_Turbines_and_Power_Lines%2C_East_Sussex%2C_England_-_April_2009.jpg", by:"Diliff", lic:"CC BY-SA 3.0", t:"Wind turbines and power lines, East Sussex", alt:"Wind turbines and overhead power lines in open countryside" },
+  bench:     { p:"a/a6/HMM50-AB_governor_test_bench.jpg", by:"Mariward2005", lic:"CC0", t:"Governor test bench", alt:"A laboratory test bench with a mounted component and control unit" },
+  estop:     { p:"1/1a/Emergency_stop_button_on_a_HAAS_CNC.jpg", by:"Flygklubben", lic:"CC BY-SA 4.0", t:"Emergency stop button on a HAAS CNC", alt:"A red mushroom-head emergency stop button on a yellow base" },
+  ext:       { p:"c/c7/Estintori.jpg", by:"Anna.Massini", lic:"CC BY 4.0", t:"Fire extinguishers", alt:"Two red fire extinguishers hanging on a wall" },
+  tormach:   { p:"f/f0/CNC_Mill_1.jpg", by:"Stilfehler", lic:"CC BY-SA 4.0", t:"CNC mill in a workshop", alt:"A small CNC milling machine in a workshop" },
+  rain:      { p:"7/73/Amazon_rainforest_treetops_in_Tena%2C_Ecuador.jpg", by:"Jay", lic:"CC BY 2.0", t:"Amazon rainforest treetops in Tena, Ecuador", alt:"Dense green rainforest canopy under a cloudy sky" },
+  defor:     { p:"c/ce/SOBREVVO_EM_RONDONIA_DIA_07-08-2020_%28FOTO_BRUNO_KELLY%29_%2862%29_%2850224604772%29.jpg", by:"Bruno Kelly / Amazônia Real", lic:"CC BY 2.0", t:"Overflight of Rondônia, 7 August 2020", alt:"Aerial view of cleared land next to remaining forest" }
+};
+const fileOf = k => IMG[k].p.split("/").pop();
+/* local copies (960 px wide) live in assets/img/<key>.jpg, so the page works offline */
+function hydrateImages(root = document) {
+  $$("img[data-img]", root).forEach(im => {
+    const k = im.dataset.img, m = IMG[k]; if (!m) return;
+    im.src = `assets/img/${k}.jpg`;
+    im.alt = m.alt; im.title = `${m.t}. Photo: ${m.by}, ${m.lic}`;
+    im.decoding = "async";
+  });
+}
+$("#credits").innerHTML = Object.keys(IMG).map(k => `<li><a href="https://commons.wikimedia.org/wiki/File:${fileOf(k)}" target="_blank" rel="noopener">${esc(IMG[k].t)}</a>, ${esc(IMG[k].by)} (${IMG[k].lic})</li>`).join("");
+
+/* ============ STATE / XP ============ */
+const TOTAL = 10 + 4 + 6 + 12 + 20 + 2 + 10;
+const state = { xp: 0, items: {}, streak: 0, sound: true };
+const LS = "engEnglishPrefs";
+function savePrefs() { try { localStorage.setItem(LS, JSON.stringify({ sound: state.sound, lang: document.documentElement.dataset.lang, theme: document.documentElement.dataset.theme })); } catch (e) {} }
+
+let actx;
+function tone(freq, start, dur, type = "sine", vol = .08) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol, actx.currentTime + start);
+  g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + start + dur);
+  o.connect(g).connect(actx.destination); o.start(actx.currentTime + start); o.stop(actx.currentTime + start + dur + .02);
+}
+function sfx(kind) {
+  if (!state.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (kind === "ok") { tone(660, 0, .12); tone(880, .08, .2); }
+    else if (kind === "no") { tone(220, 0, .2, "triangle", .07); }
+    else if (kind === "flip") { tone(520, 0, .07, "sine", .05); }
+    else if (kind === "win") { [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .11, .28)); }
+  } catch (e) {}
+}
+function floatXP(ev, txt, bad) {
+  const x = ev && ev.clientX ? ev.clientX : innerWidth / 2, y = ev && ev.clientY ? ev.clientY : innerHeight / 2;
+  const d = document.createElement("div"); d.className = "floatxp" + (bad ? " bad" : ""); d.textContent = txt;
+  d.style.left = (x - 18) + "px"; d.style.top = (y - 28) + "px"; document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1000);
+}
+function toast(html, ms = 3500) {
+  const t = document.createElement("div"); t.className = "toast"; t.innerHTML = html; document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function record(id, correct, ev) {
+  if (id in state.items) return false;
+  state.items[id] = correct;
+  if (correct) {
+    state.streak++;
+    const bonus = state.streak >= 3 ? 2 : 0;
+    state.xp += 10 + bonus; floatXP(ev, `+${10 + bonus} XP`); sfx("ok");
+    $("#xpBox").classList.remove("bump"); void $("#xpBox").offsetWidth; $("#xpBox").classList.add("bump");
+  } else { state.streak = 0; sfx("no"); }
+  updateHUD();
+  return true;
+}
+function updateHUD() {
+  $("#xp").textContent = state.xp;
+  $("#streak").innerHTML = state.streak >= 2 ? `${B("streak", "Serie")} ${state.streak}` : "";
+  const done = Object.keys(state.items).length, pct = Math.round(done / TOTAL * 100);
+  $("#pfill").style.width = pct + "%"; $("#pct").textContent = pct + "%";
+  const counts = { a1: 10, a2: 4, a3: 6, bA: 12, bB: 20 };
+  Object.keys(counts).forEach(g => {
+    const keys = Object.keys(state.items).filter(k => k.startsWith(g + "-"));
+    const ok = keys.filter(k => state.items[k]).length;
+    $("#m-" + g).innerHTML = keys.length ? `${ok} ${B("correct of", "richtig von")} ${counts[g]}` : `${counts[g]} ${B("questions", "Fragen")}`;
+  });
+  if (done === TOTAL && !state.won) {
+    state.won = true; sfx("win");
+    const right = Object.values(state.items).filter(Boolean).length;
+    toast(`${B("Course complete.", "Kurs abgeschlossen.")} ${right}/${TOTAL} ${B("correct", "richtig")}, ${state.xp} XP`, 6000);
+  }
+}
+
+/* ============ LANGUAGE / THEME / SOUND ============ */
+const root = document.documentElement;
+const ICON = {
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
+};
+function setLang(l) {
+  root.dataset.lang = l; root.lang = l;
+  ["en", "de", "ar"].forEach(x => $("#lang-" + x).setAttribute("aria-pressed", l === x));
+  savePrefs();
+}
+$("#lang-en").onclick = () => setLang("en");
+$("#lang-de").onclick = () => setLang("de");
+$("#lang-ar").onclick = () => setLang("ar");
+function setTheme(t) { root.dataset.theme = t; $("#themeBtn").innerHTML = t === "dark" ? ICON.sun : ICON.moon; savePrefs(); }
+$("#themeBtn").onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+function setSound(on) { state.sound = on; $("#soundBtn").innerHTML = on ? ICON.on : ICON.off; savePrefs(); }
+$("#soundBtn").onclick = () => setSound(!state.sound);
+let prefs = {}; try { prefs = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+setLang(prefs.lang || "en"); setTheme(prefs.theme || "dark"); setSound(prefs.sound !== false);
+
+/* ============ HERO MODE ============ */
+let cont = false, batt = 20;
+function setMode(c) {
+  cont = c; document.body.classList.toggle("mode-cont", c);
+  $("#modeS").setAttribute("aria-pressed", !c); $("#modeC").setAttribute("aria-pressed", c);
+  tick(true);
+}
+$("#modeS").onclick = () => setMode(false);
+$("#modeC").onclick = () => setMode(true);
+function tick(force) {
+  const r = (a, b) => a + Math.random() * (b - a);
+  if (!cont) {
+    if (!force) return;
+    $("#evL").textContent = "Capacity loss"; $("#evR").textContent = "≈ 2 %/yr";
+    $("#cncL").textContent = "E-stop response"; $("#cncR").textContent = "< 0.5 s";
+    $("#trL").textContent = "ICE dep. · cut-in speed"; $("#trR").textContent = "08:15 · 3 m/s";
+    return;
+  }
+  batt = batt >= 100 ? 20 : Math.min(100, batt + 1.8);
+  const pv = Math.round(r(44.4, 45.6));
+  $("#evL").textContent = "Charging"; $("#evR").textContent = `${r(148, 152).toFixed(1)} kW · ${Math.round(batt)}%`; $("#evTxt").textContent = `SoC ${Math.round(batt)}%`;
+  $("#cncL").textContent = "Spindle speed"; $("#cncR").textContent = `${Math.round(r(11985, 12015)).toLocaleString("en")} rpm`; $("#cncTxt").textContent = "Spindle rotating";
+  $("#trL").textContent = "Rotor · solar share"; $("#trR").textContent = `${r(13.9, 14.1).toFixed(1)} rpm · ${pv}%`; $("#solTxt").textContent = `PV ${pv}% · diversion`;
+}
+setInterval(tick, 250);
+setMode(false);
+
+/* ============ TABS ============ */
+$$(".tabs button").forEach(b => b.onclick = () => {
+  $$(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  $$(".tabpanel").forEach(p => p.classList.toggle("active", p.id === b.dataset.tab));
+});
+
+/* ============ FORM BUILDER ============ */
+const subjects = [["I", 1], ["You", 2], ["He", 3], ["She", 3], ["It", 3], ["We", 2], ["They", 2], ["The sensor", 3], ["The engineers", 2]];
+const verbs = { check: "the pressure", charge: "the battery", run: "the test", stop: "the conveyor", fix: "the valve", carry: "the toolbox", rotate: "the shaft", test: "the brakes", monitor: "the voltage", cut: "the steel plate", have: "a break" };
+const doubling = new Set(["run", "stop", "cut", "plan", "begin", "get", "put"]);
+function third(v) {
+  if (v === "have") return `<span class="hl-s">has</span>`;
+  if (/(s|sh|ch|x|z|o)$/.test(v)) return `${v}<span class="hl-s">es</span>`;
+  if (/[^aeiou]y$/.test(v)) return `${v.slice(0, -1)}<span class="hl-s">ies</span>`;
+  return `${v}<span class="hl-s">s</span>`;
+}
+function ing(v) {
+  if (/ie$/.test(v)) return `${v.slice(0, -2)}<span class="hl-c">ying</span>`;
+  if (/[^e]e$/.test(v)) return `${v.slice(0, -1)}<span class="hl-c">ing</span>`;
+  if (doubling.has(v)) return `${v}<span class="hl-c">${v.slice(-1)}ing</span>`;
+  return `${v}<span class="hl-c">ing</span>`;
+}
+const cS = $("#cSubj"), cV = $("#cVerb");
+subjects.forEach(([s], i) => cS.add(new Option(s, i)));
+Object.keys(verbs).forEach(v => cV.add(new Option(v, v)));
+cS.value = 7; cV.value = "check";
+function conj() {
+  const [s, p] = subjects[cS.value], v = cV.value, o = verbs[v];
+  const low = s === "I" ? "I" : s.charAt(0).toLowerCase() + s.slice(1);
+  const be = p === 1 ? "am" : p === 3 ? "is" : "are", beN = p === 1 ? "'m not" : p === 3 ? "isn't" : "aren't";
+  const Be = be.charAt(0).toUpperCase() + be.slice(1);
+  const pos = p === 3 ? third(v) : v, aux = p === 3 ? "doesn't" : "don't", Q = p === 3 ? "Does" : "Do";
+  $("#cOutS").innerHTML = `<div><span class="lbl">+</span>${s} ${pos} ${o}.</div><div><span class="lbl">−</span>${s} <span class="hl-s">${aux}</span> ${v} ${o}.</div><div><span class="lbl">?</span><span class="hl-s">${Q}</span> ${low} ${v} ${o}?</div>`;
+  $("#cOutC").innerHTML = `<div><span class="lbl">+</span>${s} <span class="hl-c">${be}</span> ${ing(v)} ${o}.</div><div><span class="lbl">−</span>${s} <span class="hl-c">${beN}</span> ${ing(v)} ${o}.</div><div><span class="lbl">?</span><span class="hl-c">${Be}</span> ${low} ${ing(v)} ${o}?</div>`;
+}
+cS.onchange = cV.onchange = conj;
+$("#cRand").onclick = () => { cS.value = Math.floor(Math.random() * subjects.length); const k = Object.keys(verbs); cV.value = k[Math.floor(Math.random() * k.length)]; conj(); };
+conj();
+
+/* ============ USAGE DRAWERS ============ */
+const CHEV = '<svg class="chev" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const usage = {
+  s: [
+    { t: B("Habits and routines", "Gewohnheiten und Routinen"), d: B("Things that happen regularly. Ask: how often?", "Dinge, die regelmäßig passieren. Frage: wie oft?"), sig: ["always", "usually", "often", "sometimes", "never", "every day", "once a month"], ex: ["Engineers <span class='s-ink'>wear</span> safety glasses in the lab.", "We <span class='s-ink'>calibrate</span> the sensors once a month."] },
+    { t: B("Facts, laws of nature and permanent states", "Fakten, Naturgesetze und dauerhafte Zustände"), d: B("Always true, independent of time.", "Immer wahr, unabhängig von der Zeit."), sig: [], ex: ["Water <span class='s-ink'>boils</span> at 100 °C.", "An electric motor <span class='s-ink'>produces</span> instant torque."] },
+    { t: B("Fixed timetables and schedules, even in the future", "Feste Fahr- und Zeitpläne, auch in der Zukunft"), d: B("Official, fixed times: trains, shifts, courses.", "Offizielle, feste Zeiten: Züge, Schichten, Kurse."), sig: ["at 4:00", "every Monday", "tomorrow at 7"], ex: ["The train <span class='s-ink'>leaves</span> at 4:00.", "The shift <span class='s-ink'>starts</span> at 7:00 AM."] },
+    { t: B("Stative verbs", "Zustandsverben"), d: B("States, thoughts, possession and senses take no -ing.", "Zustände, Gedanken, Besitz und Sinne bekommen kein -ing."), sig: ["know", "need", "want", "own", "believe", "seem"], ex: ["We <span class='s-ink'>need</span> a torque wrench.", "She <span class='s-ink'>knows</span> the protocol."] }
+  ],
+  c: [
+    { t: B("Actions happening right now", "Handlungen, die genau jetzt passieren"), d: B("In progress at the moment of speaking.", "Im Moment des Sprechens im Gange."), sig: ["now", "right now", "at the moment", "Look!", "Listen!"], ex: ["Listen! The alarm <span class='c-ink'>is ringing</span>."] },
+    { t: B("Temporary situations around now", "Vorübergehende Situationen rund um jetzt"), d: B("A limited period, not permanent.", "Ein begrenzter Zeitraum, nicht dauerhaft."), sig: ["this week", "this month", "today", "these days"], ex: ["We <span class='c-ink'>are testing</span> a new thermal system this week."] },
+    { t: B("Changing or developing trends", "Sich verändernde Trends und Entwicklungen"), d: B("Something is increasing, decreasing or changing.", "Etwas nimmt zu, nimmt ab oder verändert sich."), sig: ["more and more", "rising", "growing", "getting"], ex: ["EV adoption <span class='c-ink'>is growing</span> rapidly.", "The oil temperature <span class='c-ink'>is rising</span>!"] },
+    { t: B("Personal plans and arrangements for the near future", "Persönliche Pläne und Verabredungen für die nahe Zukunft"), d: B("Already decided and organised, usually with a time.", "Bereits entschieden und organisiert, meist mit Zeitangabe."), sig: ["tomorrow", "tonight", "next week"], ex: ["We <span class='c-ink'>are meeting</span> the safety inspector tomorrow morning."] }
+  ]
+};
+["s", "c"].forEach(k => {
+  $("#use" + k.toUpperCase()).innerHTML = usage[k].map(u => `
+    <details class="drawer ${k}">
+      <summary><span class="bar"></span><span class="t">${u.t}</span><span class="r">${B("Think of an example", "Denk an ein Beispiel")} ${CHEV}</span></summary>
+      <div class="body"><div class="muted small">${u.d}</div>
+        ${u.ex.map(e => `<div class="ex" style="margin-top:6px">${e}</div>`).join("")}
+        ${u.sig.length ? `<div class="signals">${u.sig.map(s => `<span>${s}</span>`).join("")}</div>` : ""}
+      </div>
+    </details>`).join("");
+});
+
+/* ============ SORTER ============ */
+const sortWords = [["always", "s"], ["right now", "c"], ["every day", "s"], ["at the moment", "c"], ["usually", "s"], ["this week", "c"], ["Look!", "c"], ["never", "s"], ["these days", "c"], ["once a month", "s"]];
+const pool = $("#pool"); let selChip = null;
+sortWords.sort(() => Math.random() - .5).forEach(([w, b]) => {
+  const c = document.createElement("button"); c.className = "chip"; c.textContent = w; c.dataset.b = b; c.dataset.id = "so-" + w; c.draggable = true;
+  c.onclick = () => { $$(".chip.sel", pool).forEach(x => x.classList.remove("sel")); selChip = c; c.classList.add("sel"); };
+  c.ondragstart = e => { selChip = c; e.dataTransfer.setData("text/plain", w); };
+  pool.appendChild(c);
+});
+function dropInto(bucket, ev) {
+  if (!selChip) return;
+  const c = selChip, ok = c.dataset.b === bucket.dataset.b;
+  record(c.dataset.id, ok, ev);
+  if (ok) {
+    c.classList.remove("sel"); c.draggable = false; c.onclick = null; bucket.appendChild(c); selChip = null;
+    if (!pool.querySelector(".chip")) pool.innerHTML = `<span class="muted small">${B("All sorted.", "Alles sortiert.")}</span>`;
+  } else { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); sfx("no"); }
+}
+$$(".bucket").forEach(bk => {
+  bk.onclick = e => dropInto(bk, e);
+  bk.ondragover = e => { e.preventDefault(); bk.classList.add("over"); };
+  bk.ondragleave = () => bk.classList.remove("over");
+  bk.ondrop = e => { e.preventDefault(); bk.classList.remove("over"); dropInto(bk, e); };
+});
+
+$$(".reveal .rbtn").forEach(b => b.onclick = () => { b.parentElement.classList.add("open"); sfx("flip"); });
+
+/* ============ FLIP CARDS ============ */
+const flips = [
+  { v: "have", s: "This model <span class='s-ink'>has</span> an 8-speed gearbox.", sm: B("Possession", "Besitz"), c: "Tim <span class='c-ink'>is having</span> a safety briefing now.", cm: B("Action", "Handlung") },
+  { v: "think", s: "I <span class='s-ink'>think</span> this design is safe.", sm: B("Opinion", "Meinung"), c: "I <span class='c-ink'>am thinking</span> about changing the material.", cm: B("Active thought", "Nachdenken") },
+  { v: "see", s: "I <span class='s-ink'>see</span> the warning light.", sm: B("Perception", "Wahrnehmung"), c: "I <span class='c-ink'>am seeing</span> the safety inspector tomorrow.", cm: B("Appointment", "Termin") },
+  { v: "look", s: "The gauge <span class='s-ink'>looks</span> normal.", sm: B("Appearance", "Eindruck"), c: "The technician <span class='c-ink'>is looking</span> at the fault log.", cm: B("Action", "Hinschauen") }
+];
+$("#flipgrid").innerHTML = flips.map(f => `
+  <button class="flip" aria-label="Flip card: ${f.v}">
+    <div class="inner">
+      <div class="face front"><span class="tag s">${B("State", "Zustand")}</span><div class="verb">${f.v}</div><div class="sent">${f.s}</div><div class="foot"><span>${f.sm}</span><span>${B("Tap to flip", "Zum Umdrehen tippen")}</span></div></div>
+      <div class="face back"><span class="tag c">${B("Action", "Handlung")}</span><div class="verb">${f.v}ing</div><div class="sent">${f.c}</div><div class="foot"><span>${f.cm}</span><span>${B("Tap to flip back", "Zurückdrehen")}</span></div></div>
+    </div>
+  </button>`).join("");
+const flipped = new Set();
+$$(".flip").forEach((f, i) => f.onclick = e => {
+  f.classList.toggle("flipped"); sfx("flip");
+  if (!flipped.has(i)) { flipped.add(i); state.xp += 2; floatXP(e, "+2 XP"); updateHUD(); }
+});
+
+/* ============ CHOICE-GAP RENDERER ============ */
+function gapHTML(group, idx, g) {
+  return `<span class="gap-pills" data-g="${group}-${idx}"><span class="gnum">${idx + 1}</span>${g.o.map((o, j) =>
+    `${j ? '<span class="sep">/</span>' : ""}<button class="pill" data-j="${j}">${esc(o)}</button>`).join("")}</span>`;
+}
+const fillGaps = (text, group, gaps) => text.replace(/\{(\d+)\}/g, (_, n) => gapHTML(group, +n, gaps[+n]));
+function wireGaps(container, group, gaps) {
+  $$(".gap-pills", container).forEach(gp => {
+    const idx = +gp.dataset.g.split("-")[1], g = gaps[idx];
+    $$(".pill", gp).forEach(p => p.onclick = ev => {
+      const j = +p.dataset.j, ok = j === g.a;
+      $$(".pill", gp).forEach((x, k) => { x.disabled = true; if (k === g.a) x.classList.add(ok ? "right" : "reveal-right"); else if (k !== j) x.classList.add("dim"); });
+      if (!ok) p.classList.add("wrong");
+      record(gp.dataset.g, ok, ev);
+      const div = document.createElement("div"); div.className = "why " + (ok ? "ok" : "no");
+      div.innerHTML = `<span class="mk">${ok ? "✓" : "✕"}</span><span><span class="gnum">${idx + 1}</span> <b class="ans">${esc(g.o[g.a])}</b>: ${B(g.en, g.de)}</span>`;
+      gp.closest("[data-fb]").querySelector(".fb").appendChild(div);
+    });
+  });
+}
+
+/* ============ ACTIVITY 1 ============ */
+const a1g = [
+  { o: ["runs", "is running"], a: 0, en: "General, normal performance of the rig (a permanent state), so Present Simple.", de: "Allgemeiner, normaler Betriebszustand der Anlage (dauerhaft), also Present Simple." },
+  { o: ["does happen", "is happening"], a: 1, en: "A question about what is going on now, so Present Continuous.", de: "Eine Frage danach, was gerade passiert, also Present Continuous." },
+  { o: ["sends", "is sending"], a: 1, en: "“today” marks a temporary, unusual situation, so Present Continuous.", de: "„today“ zeigt eine vorübergehende, ungewöhnliche Situation, also Present Continuous." },
+  { o: ["stays", "is staying"], a: 0, en: "“Normally” describes usual behaviour, so Present Simple.", de: "„Normally“ beschreibt übliches Verhalten, also Present Simple." },
+  { o: ["Do you know", "Are you knowing"], a: 0, en: "“know” is a stative verb and takes no -ing, so Present Simple.", de: "„know“ ist ein Zustandsverb ohne -ing, also Present Simple." },
+  { o: ["check", "am checking"], a: 1, en: "“Right now”: the action is in progress, so Present Continuous.", de: "„Right now“: Die Handlung läuft gerade, also Present Continuous." },
+  { o: ["cuts", "is cutting"], a: 0, en: "A general safety function (if this, then always that), so Present Simple.", de: "Eine allgemeine Sicherheitsfunktion (wenn das, dann immer jenes), also Present Simple." },
+  { o: ["is", "is being"], a: 0, en: "A general rule with “if” uses Present Simple; “is blocked” describes the state.", de: "Eine allgemeine Regel mit „if“ steht im Present Simple; „is blocked“ beschreibt den Zustand." },
+  { o: ["visits", "is visiting"], a: 1, en: "A fixed personal arrangement for tomorrow, so Present Continuous.", de: "Eine feste persönliche Verabredung für morgen, also Present Continuous." },
+  { o: ["wears", "is wearing"], a: 0, en: "A standing rule for every audit (routine), so Present Simple.", de: "Eine feste Regel bei jedem Audit (Routine), also Present Simple." }
+];
+const a1lines = [
+  ["L", "Lukas", "Morning, Sara! Quick handover: the test rig {0} smoothly, except for Station 2."],
+  ["S", "Sara", "Oh? What {1} at Station 2?"],
+  ["L", "Lukas", "The temperature sensor {2} weird peaks today. Normally, it {3} below 75 °C."],
+  ["S", "Sara", "Strange. {4} why?"],
+  ["L", "Lukas", "Not yet. Right now, I {5} the cable connections. And remember: the main power switch {6} the entire line if the light curtain {7} blocked."],
+  ["S", "Sara", "Got it. Oh, and our safety officer {8} the hall tomorrow morning for the weekly audit."],
+  ["L", "Lukas", "Right. Everyone {9} high-visibility vests during the audit, so I'll put the vests out."]
+];
+$("#a1").innerHTML = a1lines.map(([k, who, t]) => `
+  <div class="line" data-fb><div class="avatar ${k === "L" ? "l" : "s"}">${k}</div>
+    <div><div class="bubble"><div class="who">${who}</div>${fillGaps(t, "a1", a1g)}</div><div class="fb"></div></div></div>`).join("");
+wireGaps($("#a1"), "a1", a1g);
+
+/* ============ ACTIVITY 2 ============ */
+const bugs = [
+  { parts: ["Emergency stops", { bug: "are stopping", fix: "stop" }, "the conveyor belt immediately whenever someone presses the button."], en: "A general safety function that always works the same way, so Present Simple.", de: "Eine allgemeine Sicherheitsfunktion, die immer gleich funktioniert, also Present Simple.", tag: B("General safety function", "Allgemeine Sicherheitsfunktion") },
+  { parts: ["Look at the display! The operator", { bug: "presses", fix: "is pressing" }, "the reset button right now."], en: "“Look!” and “right now”: the action is happening at this moment, so Present Continuous.", de: "„Look!“ und „right now“: Die Handlung passiert genau jetzt, also Present Continuous.", tag: B("Happening now", "Passiert gerade") },
+  { parts: ["We", { bug: "are needing", fix: "need" }, "a new thermal camera because the old one is broken this week."], en: "“need” is a stative verb and doesn't take -ing, so Present Simple.", de: "„need“ ist ein Zustandsverb ohne -ing-Form, also Present Simple.", tag: B("Stative verb", "Zustandsverb") },
+  { parts: ["Every Friday, the safety engineer", { bug: "is checking", fix: "checks" }, "all fire extinguishers in the workshop."], en: "“Every Friday” is a weekly routine, so Present Simple (he/she/it + -s).", de: "„Every Friday“ ist eine wöchentliche Routine, also Present Simple (he/she/it + -s).", tag: B("Weekly routine", "Wöchentliche Routine") }
+];
+$("#a2").innerHTML = bugs.map((b, i) => {
+  const html = b.parts.map(p => typeof p === "string"
+    ? p.split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ")
+    : `<span class="w bug" data-fix="${esc(p.fix)}">${esc(p.bug)}</span>`).join(" ");
+  return `<div class="logline" data-i="${i}" data-fb><div class="ln">LOG ${String(i + 1).padStart(3, "0")}</div><div><div>${html}</div><div class="st">${B("1 error detected", "1 Fehler erkannt")}</div><div class="fb"></div></div></div>`;
+}).join("");
+$$("#a2 .logline").forEach(line => {
+  const i = +line.dataset.i, b = bugs[i]; let tries = 0, solved = false;
+  $$(".w", line).forEach(w => w.onclick = ev => {
+    if (solved) return;
+    if (w.classList.contains("bug")) {
+      solved = true; record("a2-" + i, tries === 0, ev);
+      w.classList.add("bugfound"); w.innerHTML = `<span class="old">${esc(w.textContent)}</span><span class="new">${esc(w.dataset.fix)}</span>`;
+      line.querySelector(".st").innerHTML = `${B("Fixed", "Behoben")}: ${b.tag}`;
+      const d = document.createElement("div"); d.className = "why ok";
+      d.innerHTML = `<span class="mk">✓</span><span><b class="ans">${esc(w.dataset.fix)}</b>: ${B(b.en, b.de)}</span>`;
+      line.querySelector(".fb").appendChild(d);
+    } else {
+      tries++; w.classList.remove("miss"); void w.offsetWidth; w.classList.add("miss"); sfx("no");
+      if (tries === 1) {
+        state.streak = 0; updateHUD();
+        const d = document.createElement("div"); d.className = "why no";
+        d.innerHTML = `<span class="mk">!</span><span>${B("That word is correct. Look for the verb in the wrong tense.", "Dieses Wort ist korrekt. Suche das Verb in der falschen Zeitform.")}</span>`;
+        line.querySelector(".fb").appendChild(d);
+      }
+    }
+  });
+});
+
+/* ============ ACTIVITY 3 ============ */
+const a3g = [
+  { o: ["develop", "are developing"], a: 1, en: "“more and more… these days” is a developing trend, so Present Continuous.", de: "„more and more… these days“ ist ein sich entwickelnder Trend, also Present Continuous." },
+  { o: ["converts", "is converting"], a: 0, en: "A technical fact about how an engine works, so Present Simple.", de: "Ein technischer Fakt über die Funktionsweise eines Motors, also Present Simple." },
+  { o: ["does the train leave", "is the train leaving"], a: 0, en: "A train timetable is fixed, even for the future, so Present Simple.", de: "Ein Zugfahrplan ist festgelegt, auch für die Zukunft, also Present Simple." },
+  { o: ["rotates", "is rotating"], a: 1, en: "“Right now”: a live value at this moment, so Present Continuous.", de: "„Right now“: ein aktueller Messwert in diesem Moment, also Present Continuous." },
+  { o: ["don't wear", "am not wearing"], a: 0, en: "“usually” marks a habit, so Present Simple.", de: "„usually“ zeigt eine Gewohnheit, also Present Simple." },
+  { o: ["wear", "am wearing"], a: 1, en: "“today… because” is a temporary exception, so Present Continuous.", de: "„today… because“ ist eine vorübergehende Ausnahme, also Present Continuous." }
+];
+const a3q = [
+  ["battery", B("Electric vehicles", "Elektrofahrzeuge"), "More and more manufacturers {0} solid-state batteries these days."],
+  ["engine", B("Cars", "Autos"), "A four-stroke engine {1} chemical energy into mechanical energy."],
+  ["ice", B("Trains", "Züge"), "What time {2} tomorrow morning?"],
+  ["wind", B("Clean energy", "Saubere Energie"), "Right now, the wind turbine {3} at 14 rpm."],
+  ["tormach", B("Workshop", "Werkstatt"), "I {4} a heavy jacket usually, but today I {5} one because the heating is off."]
+];
+$("#a3").innerHTML = a3q.map(([img, t, s]) => `<div class="qcard" data-fb><div class="qimg"><img data-img="${img}" data-w="500" loading="lazy"></div><div class="qbody"><div class="topic">${t}</div>${fillGaps(s, "a3", a3g)}<div class="fb"></div></div></div>`).join("");
+wireGaps($("#a3"), "a3", a3g);
+
+/* ============ BONUS A ============ */
+const bAg = [
+  { o: ["go", "are going"], a: 1, en: "“tonight”: a plan that is already arranged, so Present Continuous.", de: "„tonight“: ein bereits vereinbarter Plan, also Present Continuous." },
+  { o: ["Do you often go", "Are you often going"], a: 0, en: "“often” asks about a habit, so Present Simple.", de: "„often“ fragt nach einer Gewohnheit, also Present Simple." },
+  { o: ["does the train leave", "is the train leaving"], a: 0, en: "A train timetable, so Present Simple.", de: "Ein Zugfahrplan, also Present Simple." },
+  { o: ["leave", "are leaving"], a: 1, en: "Our personal arrangement for tomorrow, so Present Continuous.", de: "Unsere persönliche Verabredung für morgen, also Present Continuous." },
+  { o: ["Do you smoke", "Are you smoking"], a: 0, en: "A general habit, not this exact moment, so Present Simple.", de: "Eine allgemeine Gewohnheit, nicht genau dieser Moment, also Present Simple." },
+  { o: ["try", "'m trying"], a: 1, en: "A temporary process going on these days, so Present Continuous.", de: "Ein vorübergehender Prozess, der zurzeit läuft, also Present Continuous." },
+  { o: ["'s raining", "rains"], a: 0, en: "It is raining at this moment, so Present Continuous.", de: "Es regnet genau jetzt, also Present Continuous." },
+  { o: ["don't have", "aren't having"], a: 0, en: "“have” meaning possession is stative, so Present Simple.", de: "„have“ im Sinne von Besitz ist ein Zustand, also Present Simple." },
+  { o: ["'m thinking", "think"], a: 0, en: "“think of/about” means considering (active thought), so Present Continuous.", de: "„think of/about“ bedeutet überlegen (aktives Nachdenken), also Present Continuous." },
+  { o: ["Do you think", "Are you thinking"], a: 0, en: "“think” meaning opinion is stative, so Present Simple.", de: "„think“ im Sinne von Meinung ist ein Zustand, also Present Simple." },
+  { o: ["'m seeing", "see"], a: 0, en: "“see” meaning meet (an appointment), so Present Continuous.", de: "„see“ im Sinne von treffen (ein Termin), also Present Continuous." },
+  { o: ["see", "'m seeing"], a: 0, en: "“see” meaning perceive with the eyes is stative, so Present Simple.", de: "„see“ im Sinne von mit den Augen wahrnehmen ist ein Zustand, also Present Simple." }
+];
+const bAq = [
+  "<b>A</b> We {0} to the cinema tonight.<br><b>B</b> {1} to the cinema?",
+  "<b>A</b> What time {2} this afternoon?<br><b>B</b> I don't know. We {3} tomorrow.",
+  "<b>A</b> {4}?<br><b>B</b> Yes, but I {5} to quit.",
+  "I think it's better to stay. It {6} and we {7} an umbrella.",
+  "I {8} of quitting my job. {9} it is a good idea?",
+  "<b>A</b> Tomorrow I {10} my doctor in the morning.<br><b>B</b> Isn't your doctor that woman I {11} over there?"
+];
+$("#bA").innerHTML = bAq.map((s, i) => `<div class="qcard" data-fb><div class="qbody"><div class="topic">${B("Dialogue", "Dialog")} ${i + 1}</div><div style="line-height:2.1">${fillGaps(s, "bA", bAg)}</div><div class="fb"></div></div></div>`).join("");
+wireGaps($("#bA"), "bA", bAg);
+
+/* ============ BONUS B ============ */
+const R = [
+  { v: "disappear", a: ["are disappearing"], en: "An ongoing process happening now, so Present Continuous.", de: "Ein laufender Prozess, der jetzt passiert, also Present Continuous." },
+  { v: "know", a: ["know"], en: "“know” is stative, so Present Simple.", de: "„know“ ist ein Zustandsverb, also Present Simple." },
+  { v: "cut down", a: ["cut down"], en: "“Every year”: a repeated, regular fact, so Present Simple.", de: "„Every year“: ein wiederholter, regelmäßiger Fakt, also Present Simple." },
+  { v: "destroy", a: ["destroy"], en: "“Every hour”: regular repetition, so Present Simple.", de: "„Every hour“: regelmäßige Wiederholung, also Present Simple." },
+  { v: "not realise", a: ["don't realise", "do not realise"], en: "“realise” is a mental state (stative); make it negative with don't.", de: "„realise“ ist ein geistiger Zustand (stativ); verneine mit don't." },
+  { v: "destroy", a: ["are destroying"], en: "An ongoing action around now, so Present Continuous.", de: "Eine andauernde Handlung rund um jetzt, also Present Continuous." },
+  { v: "need", a: ["need"], en: "“need” is stative, so Present Simple.", de: "„need“ ist ein Zustandsverb, also Present Simple." },
+  { v: "produce", a: ["produce"], en: "A scientific fact, so Present Simple.", de: "Ein wissenschaftlicher Fakt, also Present Simple." },
+  { v: "eliminate", a: ["eliminate"], en: "A scientific fact, so Present Simple.", de: "Ein wissenschaftlicher Fakt, also Present Simple." },
+  { v: "the forests / disappear", a: ["are the forests disappearing"], en: "A question about a current trend: are + subject + -ing.", de: "Eine Frage nach einem aktuellen Trend: are + Subjekt + -ing." },
+  { v: "agree", a: ["agree"], en: "“agree” expresses an opinion (stative), so Present Simple.", de: "„agree“ drückt eine Meinung aus (stativ), also Present Simple." },
+  { v: "cut down", a: ["are cutting down"], en: "“more and more” signals a developing trend, so Present Continuous.", de: "„more and more“ zeigt einen sich entwickelnden Trend, also Present Continuous." },
+  { v: "cause", a: ["causes", "is causing"], en: "Both are possible: a general consequence (Simple) or an ongoing effect (Continuous).", de: "Beides ist möglich: eine allgemeine Folge (Simple) oder eine laufende Wirkung (Continuous)." },
+  { v: "also / change", a: ["is also changing"], en: "A changing situation; “also” goes between is and the -ing verb.", de: "Eine sich verändernde Situation; „also“ steht zwischen is und dem -ing-Verb." },
+  { v: "cause", a: ["is causing", "causes"], en: "“Now… more and more” is a developing situation, so Present Continuous (Simple is also possible).", de: "„Now… more and more“ ist eine sich entwickelnde Situation, also Present Continuous (Simple ist auch möglich)." },
+  { v: "increase", a: ["is increasing"], en: "“dramatically” describes a developing trend, so Present Continuous.", de: "„dramatically“ beschreibt einen sich entwickelnden Trend, also Present Continuous." },
+  { v: "seem", a: ["seems"], en: "“seem” is stative; it + -s, so Present Simple.", de: "„seem“ ist ein Zustandsverb; it + -s, also Present Simple." },
+  { v: "begin", a: ["are beginning"], en: "A process starting around now, so Present Continuous. Double the n!", de: "Ein Prozess, der gerade beginnt, also Present Continuous. Verdopple das n!" },
+  { v: "try", a: ["are trying"], en: "A temporary, ongoing effort, so Present Continuous.", de: "Eine vorübergehende, laufende Bemühung, also Present Continuous." },
+  { v: "want", a: ["want"], en: "“want” is stative, so Present Simple.", de: "„want“ ist ein Zustandsverb, also Present Simple." }
+];
+const rText = [
+  "Rainforests {0}, and we all {1} that humans are the main cause of this destruction. Every year we {2} an area of rainforest the size of New Jersey. Every hour we {3} 6,000 acres of rainforest. What we {4} is that we {5} the planet where our children and grandchildren have to live. We {6} the rainforests; they {7} oxygen and {8} carbon dioxide (CO2), cleaning the atmosphere.",
+  "But why {9} so quickly? Well, experts {10} that there are two main reasons. The most important is human activity. Big companies {11} more and more trees and this {12} damage to the land. The way of life in the rainforests {13} because of climate change. Now there is less rain and this {14} more and more trees to die. As a consequence of the droughts, the risk of fires {15} dramatically.",
+  "Fortunately, it {16} that now some governments {17} to understand the problem, and they {18} to control these activities. Some of them really {19} to put an end to this problem, although a few big companies with a lot of power are in their way."
+];
+$("#bB").innerHTML = rText.map(p => `<p>${p.replace(/\{(\d+)\}/g, (_, n) => {
+  const i = +n, w = Math.max(9, R[i].a[0].length + 1);
+  return `<span class="rgap"><sup>${i + 1}</sup><input data-i="${i}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${i + 1}: ${R[i].v}"><em>(${R[i].v})</em><button class="hintbtn" data-i="${i}" aria-label="Hint for gap ${i + 1}">?</button></span>`;
+})}</p>`).join("");
+const norm = s => s.toLowerCase().replace(/[’`´]/g, "'").replace(/[.,!?;:]/g, "").replace(/\s+/g, " ").trim()
+  .replace(/\bdon'?t\b/g, "do not").replace(/\bdoesn'?t\b/g, "does not").replace(/\bisn'?t\b/g, "is not").replace(/\baren'?t\b/g, "are not")
+  .replace(/'re\b/g, " are").replace(/'m\b/g, " am").replace(/realize/g, "realise").replace(/\s+/g, " ");
+function checkReading(ev) {
+  let right = 0, newOk = 0;
+  $$("#bB input").forEach(inp => {
+    const i = +inp.dataset.i, val = inp.value;
+    if (inp.classList.contains("ok")) { right++; return; }
+    if (inp.classList.contains("shown")) return;
+    if (!val.trim()) { inp.classList.remove("no"); return; }
+    const ok = R[i].a.map(norm).includes(norm(val));
+    inp.classList.remove("no");
+    if (ok) { inp.classList.add("ok"); inp.readOnly = true; right++; }
+    else { void inp.offsetWidth; inp.classList.add("no"); }
+    if (!(("bB-" + i) in state.items)) { state.items["bB-" + i] = ok; if (ok) { state.xp += 10; newOk++; } }
+  });
+  updateHUD();
+  sfx(right ? "ok" : "no");
+  $("#bBscore").innerHTML = `${right} / 20 ${B("correct", "richtig")}`;
+  if (newOk) floatXP(ev, `+${newOk * 10} XP`);
+}
+$("#bBcheck").onclick = checkReading;
+$("#bBshow").onclick = () => {
+  $$("#bB input").forEach(inp => {
+    if (inp.classList.contains("ok")) return;
+    const i = +inp.dataset.i; inp.value = R[i].a[0]; inp.classList.remove("no"); inp.classList.add("shown"); inp.readOnly = true;
+    if (!(("bB-" + i) in state.items)) state.items["bB-" + i] = false;
+  });
+  updateHUD();
+};
+$("#bB").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); checkReading(e); } });
+
+let tipEl = null;
+function closeTip() { if (tipEl) { tipEl.remove(); tipEl = null; } }
+$("#bB").addEventListener("click", e => {
+  const b = e.target.closest(".hintbtn"); if (!b) return;
+  closeTip(); const i = +b.dataset.i, r = b.getBoundingClientRect();
+  tipEl = document.createElement("div"); tipEl.className = "tip"; tipEl.setAttribute("role", "tooltip");
+  tipEl.innerHTML = `<button class="x" aria-label="Close hint">✕</button><b>${B("Hint", "Tipp")} ${i + 1}</b><br>${B(R[i].en, R[i].de)}`;
+  document.body.appendChild(tipEl);
+  const w = tipEl.offsetWidth; tipEl.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left - w / 2)) + "px";
+  tipEl.style.top = (r.bottom + 8 + tipEl.offsetHeight > innerHeight ? r.top - tipEl.offsetHeight - 8 : r.bottom + 8) + "px";
+  tipEl.querySelector(".x").onclick = closeTip; sfx("flip");
+  e.stopPropagation();
+});
+document.addEventListener("click", e => { if (tipEl && !tipEl.contains(e.target)) closeTip(); });
+addEventListener("scroll", closeTip, { passive: true });
+
+/* ============ RECALL ============ */
+const contRe = /\b(am|is|are|i'm|you're|he's|she's|it's|we're|they're|isn't|aren't)\s+(not\s+)?(\w+\s+)?(\w{2,}ing)\b/i;
+const beRe = /\b(am|is|are|isn't|aren't)\b|'m\b|'re\b|\b(he|she|it)'s\b/i;
+const ingRe = /\b\w{2,}ing\b/i;
+const li = (ok, html) => `<li><span class="mk ${ok === true ? "y" : ok === false ? "n" : "i"}">${ok === true ? "✓" : ok === false ? "✕" : "i"}</span><span>${html}</span></li>`;
+$("#rCheck").onclick = ev => {
+  const s = $("#rS").value.replace(/[’]/g, "'").trim(), c = $("#rC").value.replace(/[’]/g, "'").trim();
+  let out = "";
+  if (!s) out = li(false, B("Write a sentence in this box first.", "Schreibe zuerst einen Satz in dieses Feld."));
+  else {
+    const words = s.split(/\s+/).length, hasCont = contRe.test(s);
+    out += li(words >= 3, B("Complete sentence (subject, verb and more)", "Vollständiger Satz (Subjekt, Verb und mehr)"));
+    out += li(!hasCont, hasCont ? B("This has <b>am/is/are + -ing</b>, which is Continuous. Use the base verb (+ -s for he/she/it).", "Hier steht <b>am/is/are + -ing</b>, das ist Continuous. Verwende die Grundform (+ -s bei he/she/it).") : B("No <b>am/is/are + -ing</b>: good for Present Simple.", "Kein <b>am/is/are + -ing</b>: gut für Present Simple."));
+    if (/\b(he|she|it|the \w+)\s+(\w+)\b/i.test(s)) out += li(null, B("Singular subject (he, she, it, the machine)? Remember the -s: The press <span class='s-ink'>stops</span>…", "Einzahl-Subjekt (he, she, it, the machine)? Denk an das -s: The press <span class='s-ink'>stops</span>…"));
+    if (/\b(always|usually|often|never|every|sometimes|normally)\b/i.test(s)) out += li(true, B("Signal word for a routine found", "Signalwort für eine Routine gefunden"));
+    if (words >= 3 && !hasCont) record("rec-s", true, ev);
+  }
+  $("#rSres").innerHTML = out;
+  out = "";
+  if (!c) out = li(false, B("Write a sentence in this box first.", "Schreibe zuerst einen Satz in dieses Feld."));
+  else {
+    const hasBe = beRe.test(c), hasIng = ingRe.test(c), full = contRe.test(c);
+    out += li(hasBe, B("Contains <b>am / is / are</b>", "Enthält <b>am / is / are</b>"));
+    out += li(hasIng, B("Contains a verb with <b>-ing</b>", "Enthält ein Verb mit <b>-ing</b>"));
+    out += li(full, full ? B("The structure <b>am/is/are + verb-ing</b> is correct.", "Die Struktur <b>am/is/are + Verb-ing</b> ist korrekt.") : B("Put <b>am/is/are</b> directly before the -ing verb.", "Setze <b>am/is/are</b> direkt vor das -ing-Verb."));
+    if (/\b(know|need|want|like|believe|own|seem|contain)ing\b/i.test(c)) out += li(false, B("Careful: that is a stative verb. It normally doesn't take -ing.", "Achtung: Das ist ein Zustandsverb. Es steht normalerweise nicht in der -ing-Form."));
+    else if (/\b(now|right now|at the moment|currently|this week|these days|more and more|today)\b/i.test(c)) out += li(true, B("Signal word for now or a trend found", "Signalwort für jetzt oder einen Trend gefunden"));
+    if (full) record("rec-c", true, ev);
+  }
+  $("#rCres").innerHTML = out;
+  $("#rEx").classList.add("show");
+};
+
+$("#resetBtn").onclick = () => { if (confirm({ de: "Gesamten Fortschritt zurücksetzen?", ar: "هل تريد إعادة ضبط كل التقدم؟" }[root.dataset.lang] || "Reset all progress?")) location.reload(); };
+
+hydrateImages();
+updateHUD();
+})();
+</script>
+</body>
+</html>
